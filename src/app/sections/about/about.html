@@ -1,0 +1,69 @@
+<section id="sobre" class="about theme-light section" data-theme="light" aria-labelledby="about-title">
+  <div class="container about__grid">
+    <h2 id="about-title" class="about__name t-giant" appSplitText="chars">Laila <em class="t-accent">Thomé</em></h2>
+
+    <figure class="about__portrait">
+      <div class="about__mirror">
+      <div class="about__outline" aria-hidden="true"></div>
+      <div class="about__frame" appMirrorReveal appMirrorShine="manual">
+        <img
+          appParallax="7"
+          ngSrc="img/laila-sobre"
+          ngSrcset="480w, 800w, 1320w"
+          [loaderParams]="{ fallback: 1320 }"
+          width="1320"
+          height="1760"
+          sizes="(min-width: 992px) 36vw, 84vw"
+          alt="Laila Thomé na recepção da clínica, ao lado do letreiro iluminado Laila Thomé Clinic"
+          loading="lazy"
+        />
+      </div>
+      </div>
+      <figcaption class="about__credential t-credential">{{ pro.identification }}</figcaption>
+    </figure>
+
+    <div class="about__text">
+      <p class="about__lead t-lead" appReveal>
+        Eu acredito que cuidar da beleza é, antes de tudo, cuidar da relação de uma mulher com a própria imagem. Por isso,
+        o meu trabalho não começa pelo procedimento: começa pela escuta.
+      </p>
+      <p appReveal>
+        Resgatar a conexão entre a mulher e o seu reflexo é a minha forma de enxergar a harmonização facial. É olhar para o
+        rosto como um todo, entender o que incomoda e o que deve ser preservado, e propor só o que respeita quem você é.
+      </p>
+
+      <div class="about__duo" appReveal [appRevealChildren]="true">
+        <div class="about__reg">
+          <span class="about__reg-label">Enfermagem</span>
+          <strong>{{ pro.coren }}</strong>
+          <p>Cuidado integral, olhar clínico e atenção à saúde em cada etapa do atendimento.</p>
+        </div>
+        <div class="about__reg">
+          <span class="about__reg-label">Odontologia</span>
+          <strong>{{ pro.cro }}</strong>
+          <p>Conhecimento de anatomia e da região orofacial aplicado ao planejamento do rosto.</p>
+        </div>
+      </div>
+
+      <p class="about__area" appReveal>
+        {{ pro.specialty ? pro.specialty : pro.practiceArea }}. Enfermeira e cirurgiã-dentista: uma dupla formação a serviço
+        de um atendimento cuidadoso e seguro.
+      </p>
+
+      @if (pro.education.length) {
+        <div class="about__edu" appReveal>
+          <h3 class="t-h3">Formação</h3>
+          <ul role="list">
+            @for (e of pro.education; track e) {
+              <li>{{ e }}</li>
+            }
+          </ul>
+        </div>
+      }
+
+      <div appReveal>
+        <app-whatsapp-button location="about" label="Agendar com a Laila" variant="dark" />
+      </div>
+    </div>
+  </div>
+</section>

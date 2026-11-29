@@ -1,0 +1,79 @@
+@if (cases().length) {
+  <section id="resultados" class="results theme-dark" data-theme="dark" aria-labelledby="results-title" appHorizontalScroll>
+    @if (preview()) {
+      <p class="results__preview" role="status">
+        Pré-visualização (só em desenvolvimento): estes casos ainda NÃO têm autorização confirmada e não aparecem no site publicado.
+      </p>
+    }
+    <div class="results__track" data-hscroll-track>
+      <header class="results__intro">
+        <h2 id="results-title" class="t-h2" appSplitText>Resultados que <em class="t-accent">refletem</em> você</h2>
+        <p class="results__hint">
+          <span class="results__hint-mouse">Passe o mouse para ver o depois.</span>
+          <span class="results__hint-touch">Toque em “Ver depois” para comparar.</span>
+          Resultados variam de pessoa para pessoa.
+        </p>
+      </header>
+
+      <ul class="results__list" role="list" appCursor="Veja">
+        @for (c of cases(); track c.slug) {
+          <li class="results__card" data-hscroll-card>
+            <app-before-after-reveal [item]="c" sizes="(min-width: 992px) 30vw, 78vw" />
+            <app-whatsapp-button
+              [location]="'case-' + c.slug"
+              label="Quero um resultado natural assim"
+              variant="outline-light"
+              size="sm"
+            />
+          </li>
+        }
+      </ul>
+    </div>
+  </section>
+} @else {
+  <!-- Composição editorial enquanto não há casos autorizados -->
+  <section id="resultados" class="editorial theme-light section" data-theme="light" aria-labelledby="results-title">
+    <div class="container editorial__grid">
+      <h2 id="results-title" class="editorial__title t-giant" appSplitText>
+        Cada rosto, <em class="t-accent">uma história</em> própria.
+      </h2>
+
+      <div class="editorial__img editorial__img--a" appImageMask>
+        <img
+          data-mask-inner
+          ngSrc="img/espaco-nicho-escultura"
+          ngSrcset="300w"
+          [loaderParams]="{ fallback: 300 }"
+          width="300"
+          height="427"
+          sizes="(min-width: 992px) 280px, 54vw"
+          alt="Escultura dourada de figura feminina ajoelhada, em nicho iluminado da clínica"
+          loading="lazy"
+        />
+      </div>
+
+      <div class="editorial__img editorial__img--b" appImageMask="up" [maskDelay]="0.15">
+        <img
+          data-mask-inner
+          ngSrc="img/detalhe-flores"
+          ngSrcset="250w"
+          [loaderParams]="{ fallback: 250 }"
+          width="250"
+          height="380"
+          sizes="(min-width: 992px) 200px, 34vw"
+          alt="Arranjo de flores em tons de rosa no consultório"
+          loading="lazy"
+        />
+      </div>
+
+      <div class="editorial__text" appReveal>
+        <p class="t-lead">
+          Os resultados de pacientes reais serão publicados aqui, sempre com a autorização de cada uma. Até lá, o convite é
+          conhecer de perto o cuidado que guia cada atendimento: escuta, planejamento e naturalidade.
+        </p>
+        <p class="t-muted">Resultados variam de pessoa para pessoa.</p>
+        <app-whatsapp-button location="results" label="Agendar minha avaliação" variant="dark" />
+      </div>
+    </div>
+  </section>
+}

@@ -1,0 +1,192 @@
+:host {
+  display: block;
+}
+
+.facial__head {
+  display: grid;
+  gap: var(--space-m);
+  margin-bottom: var(--space-l);
+
+  @media (min-width: 992px) {
+    grid-template-columns: 1.1fr 1fr;
+    align-items: end;
+  }
+}
+
+.facial__intro {
+  max-width: 560px;
+  color: var(--c-ink-muted);
+}
+
+.facial__body {
+  display: grid;
+  gap: var(--space-l);
+
+  @media (min-width: 992px) {
+    grid-template-columns: 1.25fr 1fr;
+    align-items: start;
+  }
+}
+
+.facial__list {
+  display: grid;
+  border-top: 1px solid var(--c-line-light);
+}
+
+.facial__item {
+  display: grid;
+  gap: 12px;
+  padding: 26px 0;
+  border-bottom: 1px solid var(--c-line-light);
+}
+
+.facial__trigger {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: default;
+}
+
+.facial__num {
+  flex: none;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--c-rose-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.facial__name {
+  font-family: var(--f-serif);
+  font-size: clamp(2.1rem, 1.2rem + 3.4vw, 4.4rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  transition: color 0.5s var(--ease-out), transform 0.6s var(--ease-expo);
+}
+
+.facial__text {
+  max-width: 48ch;
+  color: var(--c-ink-muted);
+}
+
+.facial__thumb {
+  overflow: hidden;
+  border-radius: var(--r-soft);
+  aspect-ratio: 16 / 10;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+// Desktop: lista com hover + imagem que troca
+@media (min-width: 992px) {
+  .facial__thumb {
+    display: none;
+  }
+
+  .facial__trigger {
+    cursor: pointer;
+  }
+
+  // inativo: ink a 58% (≈ 3.6:1, suficiente para texto grande)
+  .facial__item:not(.is-active) .facial__name {
+    color: rgb(28 23 25 / 0.58);
+  }
+
+  .facial__item.is-active .facial__name {
+    font-style: italic;
+    transform: translateX(14px);
+  }
+
+  // o texto continua sempre visível (sem JS também); só ganha ênfase no item ativo
+  .facial__text {
+    padding-left: 38px;
+    transition: color 0.4s var(--ease-out);
+  }
+
+  .facial__item.is-active .facial__text {
+    color: var(--c-ink);
+  }
+}
+
+.facial__stage {
+  display: none;
+
+  @media (min-width: 992px) {
+    display: block;
+    position: sticky;
+    top: calc(var(--header-h) + 32px);
+  }
+}
+
+.facial__frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--r-arch);
+  overflow: hidden;
+  background: var(--c-nude);
+}
+
+// troca com máscara diagonal (polígono, como o animateSlide do clone)
+.facial__stage-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  clip-path: polygon(100% 0%, 100% 0%, 100% 100%, 125% 100%);
+  transform: scale(1.25);
+  transition: clip-path 0.9s var(--ease-in-out), transform 1.1s var(--ease-in-out);
+
+  &.is-active {
+    z-index: 1;
+    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+    transform: none;
+  }
+}
+
+.facial__foot {
+  display: grid;
+  gap: var(--space-m);
+  margin-top: var(--space-l);
+  padding: var(--space-m);
+  background: var(--c-pearl-2);
+  border-left: 1px solid var(--c-gold);
+
+  @media (min-width: 768px) {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+}
+
+.facial__who {
+  display: grid;
+  gap: 12px;
+  max-width: 64ch;
+
+  strong {
+    font-weight: 500;
+    color: var(--c-ink);
+  }
+}
+
+.facial__procedures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  li {
+    padding: 6px 14px;
+    border: 1px solid var(--c-line-light);
+    border-radius: var(--r-pill);
+    font-size: var(--fs-small);
+  }
+}

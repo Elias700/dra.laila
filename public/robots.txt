@@ -1,0 +1,5 @@
+# Site ainda não lançado: nada deve ser indexado.
+# No lançamento, rode: npm run seo:files -- https://SEU-DOMINIO
+# (gera este arquivo liberando o rastreamento e o sitemap.xml com o domínio real)
+User-agent: *
+Disallow: /

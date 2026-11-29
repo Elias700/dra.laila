@@ -42,3 +42,9 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Material de referência local (site clonado, muito pesado para o GitHub)
+/src/clone/
+
+# Vercel
+.vercel

@@ -1,0 +1,209 @@
+:host {
+  display: block;
+}
+
+// A hero inteira cabe na tela do celular (100svh), com ~80–100px livres embaixo.
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  display: flex;
+  padding: calc(var(--header-h) + env(safe-area-inset-top) + 8px) 0 calc(88px + env(safe-area-inset-bottom));
+
+  @media (min-width: 992px) {
+    padding-bottom: calc(56px + env(safe-area-inset-bottom));
+  }
+}
+
+.hero__glow {
+  position: absolute;
+  inset: auto -20% -30% 30%;
+  height: 90%;
+  background: radial-gradient(closest-side, rgb(226 163 160 / 0.22), rgb(226 163 160 / 0) 70%);
+  pointer-events: none;
+
+  @media (min-width: 992px) {
+    inset: -10% -10% -20% 40%;
+    height: auto;
+  }
+}
+
+.hero__inner {
+  position: relative;
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 18px;
+  width: 100%;
+
+  @media (min-width: 992px) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(32px, 4vw, 72px);
+  }
+}
+
+// ---------- Texto ----------
+.hero__copy {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 14px;
+
+  @media (min-width: 992px) {
+    gap: 28px;
+  }
+}
+
+.hero__title {
+  display: grid;
+  gap: 12px;
+  font-weight: 400;
+}
+
+.hero__display {
+  display: block;
+  font-size: clamp(2.6rem, 11.5vw, 7.5rem);
+
+  @media (min-width: 992px) {
+    font-size: clamp(4.5rem, 7.4vw, 7.5rem);
+  }
+
+  @media (max-height: 700px) and (max-width: 991px) {
+    font-size: clamp(2.4rem, 10vw, 3.4rem);
+  }
+}
+
+// <h1> SEO: logo abaixo do título visual (nunca acima: sem eyebrow)
+.hero__seo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--f-sans);
+  font-size: clamp(0.9375rem, 0.85rem + 0.3vw, 1.125rem);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--c-gold-light);
+
+  &::before {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--c-gold);
+  }
+}
+
+.hero__lead {
+  max-width: 34ch;
+  color: var(--c-on-dark-muted);
+  font-size: var(--fs-body);
+
+  @media (min-width: 992px) {
+    font-size: var(--fs-lead);
+  }
+
+  // celular baixo: só título, frase curta e CTA (a frase vai para a próxima seção)
+  @media (max-height: 700px) and (max-width: 991px) {
+    display: none;
+  }
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 26px;
+  margin-top: 4px;
+}
+
+.hero__link {
+  color: var(--c-on-dark);
+}
+
+// ---------- Moldura de espelho ----------
+.hero__visual {
+  position: relative;
+  align-self: center;
+  width: min(62vw, 300px, calc((100svh - 400px) * 0.8));
+  min-width: 150px;
+  margin-top: 6px;
+
+  @media (min-width: 600px) and (max-width: 991px) {
+    width: min(40vw, 320px);
+  }
+
+  @media (min-width: 992px) {
+    width: min(100%, 34vw, 520px);
+    justify-self: center;
+    margin: 0;
+  }
+}
+
+.hero__mirror {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--r-arch);
+  overflow: hidden;
+  background: var(--c-noir-2);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 30%;
+  }
+}
+
+.hero__outline {
+  position: absolute;
+  inset: -12px -12px -12px 12px;
+  border: 1px solid var(--c-gold);
+  border-radius: 999px 999px 0 0;
+  opacity: 0.8;
+  pointer-events: none;
+
+  @media (min-width: 992px) {
+    inset: -18px -18px 22px 22px;
+  }
+}
+
+// ---------- Selo "Novo espaço" (gira com o scroll) ----------
+.hero__seal {
+  position: absolute;
+  left: -46px;
+  bottom: -10px;
+  display: grid;
+  place-items: center;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: var(--c-noir);
+
+  @media (min-width: 992px) {
+    left: -72px;
+    bottom: 40px;
+    width: 148px;
+    height: 148px;
+  }
+}
+
+.hero__seal-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: var(--c-gold-light);
+  font-family: var(--f-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.hero__seal-mark {
+  width: 38%;
+  height: auto;
+}

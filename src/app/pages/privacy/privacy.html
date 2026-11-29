@@ -1,0 +1,70 @@
+<article class="privacy theme-light" data-theme="light">
+  <div class="container privacy__inner">
+    <h1 class="t-h2">Política de privacidade</h1>
+    <p class="t-lead t-muted">
+      Esta política explica como a {{ clinic.name }} trata os dados pessoais de quem visita este site e de quem entra em
+      contato para agendar uma avaliação, de acordo com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).
+    </p>
+
+    <section>
+      <h2 class="t-h3">Quem é a controladora dos dados</h2>
+      <p>
+        {{ clinic.name }}, {{ address.full }}@if (clinic.cnpj) {, CNPJ {{ clinic.cnpj }}}. Atendimento realizado por
+        {{ pro.identification }}.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="t-h3">Quais dados coletamos</h2>
+      <p>
+        Este site não tem cadastro nem formulário de dados. Quando você clica em um botão de WhatsApp, a conversa acontece
+        no aplicativo WhatsApp, e os dados que você decidir enviar (como nome, telefone e o motivo do contato) passam a ser
+        tratados pela clínica para responder e agendar sua avaliação.
+      </p>
+      <p>
+        Dados de saúde e imagens (como fotos do rosto) são dados pessoais sensíveis. Eles só são tratados no contexto do
+        atendimento, com o seu consentimento, e nunca são publicados sem autorização específica e por escrito.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="t-h3">Para que usamos os dados</h2>
+      <ul>
+        <li>Responder ao seu contato e agendar a avaliação;</li>
+        <li>Realizar e registrar o atendimento, conforme as normas dos conselhos profissionais;</li>
+        <li>Cumprir obrigações legais e regulatórias.</li>
+      </ul>
+      <p>Seus dados não são vendidos nem compartilhados para fins de publicidade.</p>
+    </section>
+
+    <section>
+      <h2 class="t-h3">Uso de imagem em antes e depois</h2>
+      <p>
+        Imagens de pacientes só são exibidas com termo de autorização assinado, que pode ser revogado a qualquer momento.
+        Após a revogação, a imagem é retirada do site.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="t-h3">Seus direitos</h2>
+      <p>
+        Você pode pedir a confirmação do tratamento, o acesso, a correção, a anonimização, a portabilidade ou a exclusão dos
+        seus dados, além de revogar consentimentos, entrando em contato com a clínica@if (clinic.email) { pelo e-mail
+        {{ clinic.email }} } ou pelo WhatsApp.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="t-h3">Cookies</h2>
+      <p>
+        Este site não usa cookies de publicidade nem ferramentas de rastreamento. Ele guarda apenas uma marcação técnica na
+        sessão do navegador para exibir a animação de abertura uma única vez.
+      </p>
+    </section>
+
+    <div class="privacy__cta">
+      <app-whatsapp-button location="privacy" label="Falar com a clínica" variant="dark" />
+      <a class="link-line" routerLink="/">Voltar para o início</a>
+    </div>
+  </div>
+</article>

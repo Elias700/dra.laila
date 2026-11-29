@@ -1,0 +1,45 @@
+:host {
+  display: block;
+}
+
+.band {
+  overflow: hidden;
+  padding: clamp(28px, 5vw, 64px) 0;
+  border-block: 1px solid var(--c-line-dark);
+}
+
+.band__track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.band__group {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+
+.band__word {
+  padding: 0 clamp(20px, 3vw, 48px);
+  font-family: var(--f-serif);
+  font-size: clamp(3rem, 1rem + 8vw, 9rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: var(--c-pearl);
+
+  &.is-italic {
+    font-style: italic;
+    color: var(--c-rose);
+  }
+}
+
+.band__dot {
+  flex: none;
+  width: clamp(10px, 1.2vw, 16px);
+  height: clamp(10px, 1.2vw, 16px);
+  border: 1px solid var(--c-gold);
+  border-radius: 50%;
+  transform: rotate(45deg);
+}

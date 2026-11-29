@@ -1,0 +1,87 @@
+<section id="harmonizacao" class="facial theme-light section" data-theme="light" aria-labelledby="facial-title">
+  <div class="container">
+    <header class="facial__head">
+      <h2 id="facial-title" class="t-h2" appSplitText>Harmonização <em class="t-accent">facial</em></h2>
+      <div class="facial__intro" appReveal>
+        <p class="t-lead">
+          Harmonização facial é um conjunto de procedimentos estéticos que buscam equilíbrio e proporção entre as regiões
+          do rosto. Aqui, ela começa antes de qualquer procedimento: na avaliação global do rosto e no planejamento
+          individual, sempre com foco em naturalidade.
+        </p>
+      </div>
+    </header>
+
+    <div class="facial__body">
+      <ol class="facial__list" role="list">
+        @for (p of pillars; track p.title; let i = $index) {
+          <li class="facial__item" [class.is-active]="active() === i" appReveal [revealDelay]="i * 0.06">
+            <button
+              type="button"
+              class="facial__trigger"
+              [attr.aria-pressed]="active() === i"
+              (mouseenter)="select(i)"
+              (focus)="select(i)"
+              (click)="select(i)"
+            >
+              <span class="facial__num" aria-hidden="true">{{ '0' + (i + 1) }}</span>
+              <span class="facial__name">{{ p.title }}</span>
+            </button>
+            <p class="facial__text">{{ p.text }}</p>
+            <!-- celular: imagem do próprio pilar -->
+            <div class="facial__thumb">
+              <img
+                [ngSrc]="p.image"
+                [ngSrcset]="p.widths.join('w, ') + 'w'"
+                [loaderParams]="{ fallback: p.width }"
+                [width]="p.width"
+                [height]="p.height"
+                sizes="86vw"
+                [alt]="p.alt"
+                loading="lazy"
+              />
+            </div>
+          </li>
+        }
+      </ol>
+
+      <!-- desktop: imagem que troca com máscara -->
+      <div class="facial__stage" aria-hidden="true">
+        <div class="facial__frame" appMirrorShine="enter">
+          @for (p of pillars; track p.title; let i = $index) {
+            <img
+              class="facial__stage-img"
+              [class.is-active]="active() === i"
+              [ngSrc]="p.image"
+              [ngSrcset]="p.widths.join('w, ') + 'w'"
+              [loaderParams]="{ fallback: p.width }"
+              [width]="p.width"
+              [height]="p.height"
+              sizes="34vw"
+              alt=""
+              loading="lazy"
+            />
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="facial__foot" appReveal>
+      <div class="facial__who">
+        <h3 class="t-h3">Para quem pode ser indicada</h3>
+        <p>
+          Para mulheres que desejam realçar traços, suavizar sinais do tempo ou recuperar o equilíbrio do rosto sem perder
+          a própria identidade. <strong>A indicação é definida na avaliação</strong>, que considera saúde, histórico e
+          expectativas.
+        </p>
+        @if (procedures.length) {
+          <ul class="facial__procedures" role="list">
+            @for (proc of procedures; track proc) {
+              <li>{{ proc }}</li>
+            }
+          </ul>
+        }
+      </div>
+      <app-whatsapp-button location="facial" message="facial" label="Quero minha avaliação" variant="dark" size="lg" />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,72 @@
+<section id="novo-espaco" class="space theme-nude section" data-theme="light" data-hide-fab aria-labelledby="space-title">
+  <div class="container space__grid">
+    <h2 id="space-title" class="space__title" appSplitText>
+      <span class="space__kicker-line">Um novo espaço no</span>
+      <span class="space__building">Ed. Wall <em class="t-accent">Street</em></span>
+    </h2>
+
+    <div class="space__photo" appMirrorReveal appMirrorShine="manual">
+      <img
+        ngSrc="img/espaco-letreiro"
+        ngSrcset="480w, 985w"
+        [loaderParams]="{ fallback: 985 }"
+        width="985"
+        height="1210"
+        sizes="(min-width: 992px) 26vw, 70vw"
+        alt="Letreiro circular iluminado da Laila Thomé Clinic na recepção do novo espaço"
+        loading="lazy"
+        class="space__img"
+      />
+    </div>
+
+    <div class="space__info">
+      <p class="t-lead" appReveal>
+        A Laila Thomé Clinic agora atende em um espaço pensado para receber você com conforto, privacidade e calma, na
+        Paralela.
+      </p>
+
+      <address class="space__address" appReveal>
+        <strong>{{ address.street }}</strong>
+        <span>{{ address.building }} — {{ address.neighborhood }}</span>
+        <span>{{ address.city }} – {{ address.state }}, {{ address.postalCode }}</span>
+      </address>
+
+      @if (hours.length) {
+        <dl class="space__hours" appReveal>
+          @for (h of hours; track h.days) {
+            <div>
+              <dt>{{ h.days }}</dt>
+              <dd>{{ h.hours }}</dd>
+            </div>
+          }
+        </dl>
+      }
+
+      <div class="space__actions" appReveal>
+        <app-whatsapp-button location="new-space" label="Agendar no novo espaço" variant="dark" />
+        <a class="btn btn--outline-dark btn--sm" [href]="maps.googleMaps" target="_blank" rel="noopener" data-cta="maps-google">
+          Como chegar · Google Maps
+        </a>
+        <a class="btn btn--outline-dark btn--sm" [href]="maps.waze" target="_blank" rel="noopener" data-cta="maps-waze">
+          Como chegar · Waze
+        </a>
+      </div>
+    </div>
+
+    <div class="space__map">
+      @defer (on viewport) {
+        <iframe
+          [src]="maps.embed | safeUrl"
+          title="Mapa: Laila Thomé Clinic no Ed. Wall Street, Paralela, Salvador"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      } @placeholder {
+        <a class="space__map-ph" [href]="maps.googleMaps" target="_blank" rel="noopener">
+          <span class="space__pin" aria-hidden="true"></span>
+          <span>Ver no mapa · {{ address.building }}, {{ address.neighborhood }}</span>
+        </a>
+      }
+    </div>
+  </div>
+</section>

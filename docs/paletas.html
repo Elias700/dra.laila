@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paletas — Laila Thomé Clinic</title>
+<meta name="robots" content="noindex, nofollow">
+<!-- Documento de comparação (fora do bundle). Fontes via Google Fonts só aqui; no site serão locais. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --page: #F2F0ED;
+    --page-ink: #1B1A1C;
+    --page-muted: #5E5A5F;
+    --rule: #D9D4CF;
+    --serif: "Cormorant Garamond", "Bodoni Moda", Georgia, serif;
+    --sans: "Jost", "Manrope", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--page); color: var(--page-ink);
+    font: 16px/1.55 var(--sans);
+  }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 48px 16px 96px; }
+  @media (min-width: 768px) { .wrap { padding: 64px 40px 120px; } }
+
+  header.doc h1 {
+    font: 500 clamp(2.4rem, 6vw, 4.2rem)/1 var(--serif); margin: 0 0 16px; letter-spacing: -.01em;
+  }
+  header.doc p { max-width: 68ch; margin: 0 0 8px; color: var(--page-muted); }
+  .gold-strip { display: flex; gap: 8px; margin: 24px 0 0; flex-wrap: wrap; align-items: center; }
+  .gold-strip span.sw { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(0,0,0,.08); }
+  .gold-strip small { color: var(--page-muted); font-size: 14px; }
+
+  section.pal { margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--rule); }
+  .pal-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 20px; margin-bottom: 24px; }
+  .pal-head h2 { font: 500 clamp(2rem, 4vw, 3rem)/1 var(--serif); margin: 0; }
+  .pal-head p { margin: 0; color: var(--page-muted); max-width: 60ch; }
+  .tag { font-size: 13px; padding: 4px 10px; border-radius: 99px; background: var(--page-ink); color: var(--page); }
+
+  .grid { display: grid; gap: 20px; }
+  @media (min-width: 1024px) { .grid { grid-template-columns: 1.55fr 1fr; } }
+
+  /* ---------- Mini-mockup do hero ---------- */
+  .hero {
+    position: relative; overflow: hidden; border-radius: 6px;
+    background: var(--dark); color: var(--light);
+    min-height: 560px; padding: 22px 22px 28px;
+    display: grid; grid-template-rows: auto 1fr auto;
+  }
+  .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; position: relative; z-index: 2; }
+  .hero-top img { height: 40px; width: auto; display: block; }
+  .hero-nav { display: none; gap: 18px; font-size: 13px; color: var(--light); opacity: .85; }
+  @media (min-width: 640px) { .hero-nav { display: flex; } }
+  .hero-body { display: grid; align-items: center; gap: 20px; position: relative; z-index: 2; padding-top: 16px; }
+  @media (min-width: 640px) { .hero-body { grid-template-columns: 1.25fr 1fr; } }
+  .hero h3 {
+    font: 400 clamp(2.4rem, 5.4vw, 4.4rem)/.95 var(--serif); margin: 0; letter-spacing: -.015em;
+  }
+  .hero h3 em { color: var(--accent-on-dark); font-style: italic; }
+  .hero .h1 { font-size: 15px; margin: 16px 0 0; opacity: .9; letter-spacing: .01em; }
+  .hero .cta { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 22px; }
+
+  .mirror {
+    position: relative; justify-self: center; width: min(100%, 260px); aspect-ratio: 3 / 4;
+  }
+  .mirror::before { /* moldura fina deslocada: "o espelho" */
+    content: ""; position: absolute; inset: -10px; border: 1px solid var(--gold);
+    border-radius: 999px 999px 18px 18px; opacity: .8;
+  }
+  .mirror .glass {
+    position: absolute; inset: 0; overflow: hidden;
+    border-radius: 999px 999px 12px 12px;
+  }
+  .mirror img { width: 100%; height: 100%; object-fit: cover; object-position: 48% 34%; display: block; }
+  .mirror .glass::after { /* brilho de espelho (estático no mockup) */
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(115deg, transparent 38%, rgba(255,255,255,.28) 48%, transparent 58%);
+  }
+  .seal {
+    position: relative; z-index: 2; display: inline-flex; gap: 10px; align-items: center;
+    font-size: 13px; color: var(--light); border-top: 1px solid color-mix(in srgb, var(--gold) 60%, transparent);
+    padding-top: 12px; margin-top: 20px;
+  }
+  .seal i { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); display: inline-block; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px;
+    border-radius: 999px; font: 500 15px/1 var(--sans); text-decoration: none; border: 0; cursor: pointer;
+    background: var(--btn-bg); color: var(--btn-ink);
+  }
+  .btn svg { width: 20px; height: 20px; flex: none; }
+  .link { color: var(--light); font-size: 15px; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: var(--gold); }
+
+  /* ---------- Coluna direita ---------- */
+  .side { display: grid; gap: 20px; align-content: start; }
+  .card {
+    background: var(--light); color: var(--ink); border-radius: 6px; padding: 24px;
+    border: 1px solid color-mix(in srgb, var(--gold) 35%, transparent);
+  }
+  .card h4 { font: 500 1.9rem/1.05 var(--serif); margin: 0 0 10px; }
+  .card h4 em { color: var(--accent-ink); }
+  .card p { margin: 0 0 18px; font-size: 16px; color: var(--ink); }
+  .card .rule { height: 1px; background: var(--gold); width: 56px; margin: 0 0 16px; }
+  .card .btn { background: var(--dark); color: var(--light); }
+  .card .soft { background: var(--soft); border-radius: 4px; padding: 14px 16px; margin-top: 16px; font-size: 15px; color: var(--ink); }
+
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; }
+  .sw-item { background: #fff; border-radius: 6px; overflow: hidden; border: 1px solid var(--rule); }
+  .sw-item div { height: 56px; }
+  .sw-item p { margin: 0; padding: 8px 10px; font-size: 13px; line-height: 1.3; }
+  .sw-item code { font-size: 12px; color: var(--page-muted); }
+
+  table.contrast { width: 100%; border-collapse: collapse; background: #fff; border-radius: 6px; overflow: hidden; font-size: 14px; }
+  table.contrast th, table.contrast td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--rule); vertical-align: middle; }
+  table.contrast th { font-weight: 500; color: var(--page-muted); font-size: 13px; }
+  .pair { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 28px; border-radius: 4px; font: 500 15px var(--serif); padding: 0 8px; }
+  .ok { color: #17643A; font-weight: 500; }
+  .lg { color: #7A5A00; font-weight: 500; }
+  .no { color: #A1262B; font-weight: 500; }
+
+  footer.doc { margin-top: 80px; color: var(--page-muted); font-size: 14px; max-width: 75ch; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="doc">
+    <h1>Três paletas para a Laila Thomé Clinic</h1>
+    <p>Todas partem do <strong>dourado metálico da logo</strong>, que fica como fio condutor (linhas, moldura do espelho, selo). O que muda é a base escura e a cor de destaque. Cada opção aparece aplicada a um mini-hero com a foto real escolhida, um card e o botão de WhatsApp.</p>
+    <p>Contraste calculado pela fórmula WCAG 2.2: <span class="ok">AA</span> ≥ 4.5:1 (texto normal) · <span class="lg">AA grande</span> ≥ 3:1 (só títulos ≥ 24px ou elementos gráficos) · <span class="no">falha</span> &lt; 3:1.</p>
+    <div class="gold-strip" aria-label="Dourados extraídos visualmente da logo">
+      <span class="sw" style="background:#F1D58A"></span>
+      <span class="sw" style="background:#C9A253"></span>
+      <span class="sw" style="background:#8A6224"></span>
+      <small>Dourados da logo (luz · médio · sombra), estimados a olho. Na Fase 1 extraio os valores exatos dos pixels.</small>
+    </div>
+  </header>
+
+  <div id="palettes"></div>
+
+  <footer class="doc">
+    <p>Foto do mockup: <em>Retrato Profissional em Clínica Estética.png</em>, a única foto real próxima da Laila hoje (ver <code>docs/curadoria-imagens.md</code>). No site, a fonte de título será local e livre (Cormorant Garamond ou Bodoni Moda), com Jost no texto.</p>
+  </footer>
+</div>
+
+<template id="tpl">
+  <section class="pal">
+    <div class="pal-head">
+      <h2 data-name></h2>
+      <span class="tag" data-tag></span>
+      <p data-desc></p>
+    </div>
+    <div class="grid">
+      <div class="hero">
+        <div class="hero-top">
+          <img src="../public/Logo%20Dourado%20Laila%20Thom%C3%A9%20Clinic.png" alt="Laila Thomé Clinic">
+          <nav class="hero-nav" aria-hidden="true"><span>Harmonização</span><span>Lábios</span><span>Resultados</span><span>Sobre</span></nav>
+        </div>
+        <div class="hero-body">
+          <div>
+            <h3>Naturalidade que <em>reflete</em> quem você é.</h3>
+            <p class="h1">Harmonização facial em Salvador — Laila Thomé Clinic</p>
+            <div class="cta">
+              <a class="btn" href="#" onclick="return false">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91A9.85 9.85 0 0 0 12.04 2Zm5.8 14.03c-.24.68-1.42 1.32-1.95 1.36-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.1-1.47-1.1-2.8 0-1.33.7-1.99.95-2.26.24-.27.53-.34.71-.34h.51c.16 0 .38-.06.6.46.23.54.77 1.87.84 2 .07.14.11.3.02.48-.09.18-.13.29-.27.45-.13.16-.28.35-.4.47-.13.13-.27.28-.12.55.16.27.7 1.15 1.5 1.86 1.03.92 1.9 1.2 2.17 1.34.27.13.43.11.59-.07.16-.18.68-.79.86-1.06.18-.27.36-.23.6-.14.25.09 1.57.74 1.84.88.27.13.45.2.52.31.07.11.07.66-.17 1.29Z"/></svg>
+                Agendar avaliação
+              </a>
+              <a class="link" href="#" onclick="return false">Ver resultados</a>
+            </div>
+          </div>
+          <div class="mirror">
+            <div class="glass">
+              <img src="../public/Retrato%20Profissional%20em%20Cl%C3%ADnica%20Est%C3%A9tica.png" alt="Laila Thomé">
+            </div>
+          </div>
+        </div>
+        <div><span class="seal"><i></i>Novo espaço · Ed. Wall Street, Paralela</span></div>
+      </div>
+
+      <div class="side">
+        <article class="card">
+          <h4>Preenchimento <em>labial</em></h4>
+          <div class="rule"></div>
+          <p>Contorno e hidratação com ácido hialurônico, respeitando a proporção natural do seu rosto. A indicação é definida na avaliação.</p>
+          <a class="btn" href="#" onclick="return false">Quero agendar</a>
+          <div class="soft">Superfície suave da paleta (fundos de cards e faixas).</div>
+        </article>
+        <div class="swatches" data-swatches></div>
+        <table class="contrast">
+          <thead><tr><th>Uso</th><th>Amostra</th><th>Razão</th><th>WCAG</th></tr></thead>
+          <tbody data-contrast></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</template>
+
+<script>
+  const PALETTES = [
+    {
+      name: 'Rosé Noir & Ouro',
+      tag: 'Recomendada',
+      desc: 'Preto profundo e pérola com rosé luminoso e o dourado da logo. A mais próxima da logo e do mármore do novo espaço, com aparência de marca de joalheria.',
+      c: { dark: '#0F0D10', light: '#FBF8F6', accent: '#E2A3A0', soft: '#F4E1DC', gold: '#C9A253', ink: '#1C1719', accentInk: '#9E4A47' },
+      btn: ['accent', 'dark'],
+    },
+    {
+      name: 'Bordô & Champagne',
+      tag: 'Mais calorosa',
+      desc: 'Bordô intenso como base escura, champagne e um rosa vibrante pontual. Mais feminina e dramática. O bordô conversa bem com o dourado.',
+      c: { dark: '#4A0F24', light: '#FAF7F4', accent: '#F08AA8', soft: '#E9D3B0', gold: '#D4B06A', ink: '#2A0A16', accentInk: '#A8325A' },
+      btn: ['accent', 'ink'],
+    },
+    {
+      name: 'Malva Moderna',
+      tag: 'Mais autoral',
+      desc: 'Malva escuro com lilás suave e dourado claro. Diferente do mercado, mas se afasta um pouco do dourado quente da logo.',
+      c: { dark: '#3B2240', light: '#FAF8F8', accent: '#D9C4E0', soft: '#EFE6F1', gold: '#E6C88F', ink: '#241428', accentInk: '#7A4C86' },
+      btn: ['gold', 'ink'],
+    },
+  ];
+
+  const LABELS = { dark: 'Base escura', light: 'Pérola', accent: 'Destaque', soft: 'Suave', gold: 'Dourado', ink: 'Texto', accentInk: 'Destaque p/ texto claro' };
+
+  function lum(hex) {
+    const n = hex.replace('#', '');
+    const [r, g, b] = [0, 2, 4].map(i => parseInt(n.slice(i, i + 2), 16) / 255)
+      .map(v => (v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  }
+  function ratio(a, b) {
+    const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
+    return (x + 0.05) / (y + 0.05);
+  }
+  function grade(r, decorativeOk) {
+    if (r >= 4.5) return '<span class="ok">AA</span>';
+    if (r >= 3) return '<span class="lg">AA grande</span>';
+    return decorativeOk ? '<span class="no">só decorativo</span>' : '<span class="no">falha</span>';
+  }
+
+  const root = document.getElementById('palettes');
+  const tpl = document.getElementById('tpl');
+
+  PALETTES.forEach(p => {
+    const node = tpl.content.cloneNode(true);
+    const sec = node.querySelector('section');
+    const c = p.c;
+    const [btnBg, btnInk] = p.btn;
+    Object.entries({
+      '--dark': c.dark, '--light': c.light, '--accent-on-dark': c.accent, '--soft': c.soft,
+      '--gold': c.gold, '--ink': c.ink, '--accent-ink': c.accentInk,
+      '--btn-bg': c[btnBg], '--btn-ink': c[btnInk],
+    }).forEach(([k, v]) => sec.style.setProperty(k, v));
+
+    node.querySelector('[data-name]').textContent = p.name;
+    node.querySelector('[data-tag]').textContent = p.tag;
+    node.querySelector('[data-desc]').textContent = p.desc;
+
+    node.querySelector('[data-swatches]').innerHTML = Object.entries(c).map(([k, v]) =>
+      `<div class="sw-item"><div style="background:${v}"></div><p>${LABELS[k]}<br><code>${v}</code></p></div>`).join('');
+
+    const combos = [
+      ['Texto sobre pérola', c.ink, c.light],
+      ['Pérola sobre base escura', c.light, c.dark],
+      ['Destaque (itálico) sobre escura', c.accent, c.dark],
+      ['Dourado sobre escura', c.gold, c.dark],
+      ['Destaque p/ texto sobre pérola', c.accentInk, c.light],
+      ['Texto sobre suave', c.ink, c.soft],
+      ['Botão do hero', c[btnInk], c[btnBg]],
+      ['Botão do card', c.light, c.dark],
+      ['Dourado sobre pérola (linhas)', c.gold, c.light, true],
+    ];
+    node.querySelector('[data-contrast]').innerHTML = combos.map(([label, fg, bg, deco]) => {
+      const r = ratio(fg, bg);
+      return `<tr><td>${label}</td><td><span class="pair" style="color:${fg};background:${bg}">Aa</span></td><td>${r.toFixed(2)}:1</td><td>${grade(r, deco)}</td></tr>`;
+    }).join('');
+
+    root.appendChild(node);
+  });
+</script>
+</body>
+</html>

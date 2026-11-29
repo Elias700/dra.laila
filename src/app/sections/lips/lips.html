@@ -1,0 +1,41 @@
+<section id="labios" class="lips theme-nude" data-theme="light" aria-labelledby="lips-title">
+  <!-- Objeto "espelho" em CSS: arco com gradiente rosé, contorno dourado e brilho (sem foto: nítido em qualquer tela) -->
+  <div class="lips__mirror-wrap" aria-hidden="true">
+    <div class="lips__mirror" appParallax="8" [parallaxScale]="1">
+      <div class="lips__glass" appMirrorShine="enter"></div>
+      <div class="lips__rim"></div>
+    </div>
+  </div>
+
+  <div class="container lips__grid">
+    <h2 id="lips-title" class="lips__title t-giant" appSplitText>Preenchimento <em class="t-accent">labial</em></h2>
+
+    <div class="lips__panel">
+      <p class="t-lead" appReveal>
+        O preenchimento labial com ácido hialurônico, substância que já existe naturalmente no corpo, trabalha o contorno,
+        a hidratação e o volume dos lábios de forma proporcional ao seu rosto.
+      </p>
+
+      <ul class="lips__points" role="list" appReveal [appRevealChildren]="true">
+        @for (pt of points; track pt.title) {
+          <li>
+            <h3>{{ pt.title }}</h3>
+            <p>{{ pt.text }}</p>
+          </li>
+        }
+      </ul>
+
+      <p class="lips__note" appReveal>A indicação, a técnica e a quantidade são definidas na avaliação. Cada caso é único.</p>
+
+      <div appReveal>
+        <app-whatsapp-button location="lips" message="lips" label="Quero avaliar meus lábios" variant="dark" size="lg" />
+      </div>
+    </div>
+
+    @if (lipsCase) {
+      <div class="lips__case">
+        <app-before-after-reveal [item]="lipsCase" />
+      </div>
+    }
+  </div>
+</section>

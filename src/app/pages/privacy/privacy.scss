@@ -1,0 +1,27 @@
+.privacy {
+  padding: calc(var(--header-h) + var(--space-l)) 0 var(--space-xl);
+}
+
+.privacy__inner {
+  display: grid;
+  gap: var(--space-m);
+  max-width: 820px;
+
+  section {
+    display: grid;
+    gap: 12px;
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 1.2em;
+  }
+}
+
+.privacy__cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+  margin-top: var(--space-s);
+}

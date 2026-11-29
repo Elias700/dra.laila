@@ -1,0 +1,40 @@
+:host {
+  display: block;
+}
+
+.manifesto {
+  background: linear-gradient(180deg, var(--c-noir) 0%, var(--c-noir-2) 100%);
+  border-top: 1px solid var(--c-line-dark);
+}
+
+.manifesto__inner {
+  display: grid;
+  gap: var(--space-l);
+}
+
+.manifesto__quote {
+  max-width: 15ch;
+  font-size: clamp(2.75rem, 0.6rem + 8.4vw, 9.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.manifesto__body {
+  display: grid;
+  gap: 22px;
+  max-width: 560px;
+  justify-self: end;
+  color: var(--c-on-dark-muted);
+
+  @media (min-width: 992px) {
+    margin-right: 6vw;
+  }
+}
+
+.manifesto__sign {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-size: 1.75rem;
+  color: var(--c-gold-light);
+}

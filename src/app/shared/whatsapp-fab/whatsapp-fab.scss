@@ -1,0 +1,82 @@
+.wa-fab {
+  position: fixed;
+  right: calc(16px + env(safe-area-inset-right));
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  z-index: 800;
+  display: flex;
+  align-items: center;
+  height: 56px;
+  border-radius: 999px;
+  background: var(--c-noir);
+  color: var(--c-pearl);
+  text-decoration: none;
+  box-shadow: 0 2px 6px rgb(15 13 16 / 0.22), 0 10px 24px rgb(15 13 16 / 0.16);
+  border: 1px solid rgb(201 162 83 / 0.55);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px);
+  transition:
+    opacity 0.4s var(--ease-out),
+    transform 0.4s var(--ease-out),
+    visibility 0s linear 0.4s,
+    box-shadow 0.3s var(--ease-out);
+
+  &.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition:
+      opacity 0.4s var(--ease-out),
+      transform 0.4s var(--ease-out),
+      visibility 0s,
+      box-shadow 0.3s var(--ease-out);
+  }
+
+  @media (min-width: 992px) {
+    right: 28px;
+    bottom: calc(28px + env(safe-area-inset-bottom));
+    height: 60px;
+  }
+}
+
+.wa-fab__icon {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  flex: none;
+  color: var(--c-gold-light);
+
+  @media (min-width: 992px) {
+    width: 58px;
+    height: 58px;
+  }
+}
+
+// Rótulo deslizante (desktop)
+.wa-fab__label {
+  display: none;
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  transition: max-width 0.5s var(--ease-expo), padding 0.5s var(--ease-expo);
+}
+
+@media (hover: hover) and (min-width: 992px) {
+  .wa-fab__label {
+    display: block;
+  }
+
+  .wa-fab:hover,
+  .wa-fab:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgb(15 13 16 / 0.24), 0 14px 30px rgb(15 13 16 / 0.18);
+
+    .wa-fab__label {
+      max-width: 180px;
+      padding-left: 22px;
+    }
+  }
+}

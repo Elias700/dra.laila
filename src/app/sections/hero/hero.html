@@ -1,0 +1,54 @@
+<section id="inicio" class="hero theme-dark" data-theme="dark" aria-labelledby="hero-title">
+  <div class="hero__glow" aria-hidden="true"></div>
+
+  <div class="hero__inner container">
+    <div class="hero__copy">
+      <h1 id="hero-title" class="hero__title">
+        <span class="hero__display t-hero">
+          <span class="hero-line" style="--i: 0"><span>Naturalidade</span></span>
+          <span class="hero-line" style="--i: 1"><span>que <em class="t-accent">reflete</em></span></span>
+          <span class="hero-line" style="--i: 2"><span>quem você é.</span></span>
+        </span>
+        <span class="hero__seo">Harmonização facial em Salvador</span>
+      </h1>
+
+      <p class="hero__lead hero-fade" style="--i: 1">
+        Um olhar individual para o seu rosto, com a assinatura de Laila Thomé.
+      </p>
+
+      <div class="hero__actions hero-fade" style="--i: 2">
+        <app-whatsapp-button location="hero" size="lg" />
+        <a class="link-line hero__link" href="#resultados" (click)="toResults($event)">Ver resultados</a>
+      </div>
+    </div>
+
+    <div class="hero__visual">
+      <div class="hero__outline hero-outline" aria-hidden="true"></div>
+      <div class="hero__mirror hero-mirror" appMirrorReveal="load" appMirrorShine="manual">
+        <img
+          ngSrc="img/laila-hero"
+          ngSrcset="432w, 480w, 648w, 866w"
+          [loaderParams]="{ fallback: 866 }"
+          width="866"
+          height="1082"
+          sizes="(min-width: 992px) 34vw, (min-width: 600px) 46vw, 62vw"
+          priority
+          alt="Laila Thomé sorrindo, sentada à mesa no consultório"
+        />
+      </div>
+
+      <div class="hero__seal hero-fade" style="--i: 3">
+        <svg class="hero__seal-ring" viewBox="0 0 160 160" aria-hidden="true" focusable="false">
+          <defs>
+            <path id="seal-path" d="M80 80 m-62 0 a62 62 0 1 1 124 0 a62 62 0 1 1 -124 0" />
+          </defs>
+          <text>
+            <textPath href="#seal-path" startOffset="0">Novo espaço · Ed. Wall Street · Paralela ·</textPath>
+          </text>
+        </svg>
+        <img class="hero__seal-mark" src="/img/monograma-160.webp" alt="" width="200" height="160" decoding="async" />
+        <span class="sr-only">Novo espaço · Ed. Wall Street, Paralela</span>
+      </div>
+    </div>
+  </div>
+</section>

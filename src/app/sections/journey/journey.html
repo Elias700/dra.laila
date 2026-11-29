@@ -1,0 +1,27 @@
+<section class="journey theme-dark" data-theme="dark" aria-labelledby="journey-title">
+  <div class="container journey__inner">
+    <div class="journey__head">
+      <h2 id="journey-title" class="t-h2" appSplitText>A sua <em class="t-accent">jornada</em></h2>
+      <p class="t-lead journey__intro" appReveal>
+        Do primeiro encontro ao acompanhamento, cada etapa tem tempo, cuidado e explicação.
+      </p>
+    </div>
+
+    <div class="journey__track">
+    <div class="journey__bar" aria-hidden="true"><span class="journey__bar-fill"></span></div>
+
+    <ol class="journey__steps" role="list">
+      @for (s of steps; track s.title; let i = $index) {
+        <li class="journey__step">
+          <span class="journey__num" aria-hidden="true">
+            <span class="journey__outline">{{ '0' + (i + 1) }}</span>
+            <span class="journey__fill">{{ '0' + (i + 1) }}</span>
+          </span>
+          <h3 class="journey__title"><span class="sr-only">Etapa {{ i + 1 }}: </span>{{ s.title }}</h3>
+          <p class="journey__text">{{ s.text }}</p>
+        </li>
+      }
+    </ol>
+    </div>
+  </div>
+</section>

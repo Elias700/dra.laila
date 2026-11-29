@@ -1,0 +1,152 @@
+:host {
+  display: block;
+}
+
+.lips {
+  position: relative;
+  padding: var(--space-xl) 0;
+  overflow: hidden;
+  background:
+    radial-gradient(70% 60% at 20% 40%, rgb(226 163 160 / 0.35), transparent 70%),
+    var(--c-nude);
+}
+
+// ---------- Objeto espelho (CSS puro) ----------
+.lips__mirror-wrap {
+  position: relative;
+  width: min(62vw, 300px);
+  margin: 0 auto calc(var(--space-m) * -1);
+
+  @media (min-width: 992px) {
+    position: absolute;
+    top: 50%;
+    left: 8%;
+    width: min(30vw, 440px);
+    margin: 0;
+    transform: translateY(-50%);
+  }
+}
+
+.lips__mirror {
+  position: relative;
+  aspect-ratio: 3 / 4.4;
+}
+
+.lips__glass {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r-arch);
+  background:
+    radial-gradient(120% 70% at 30% 18%, rgb(255 255 255 / 0.85), transparent 46%),
+    linear-gradient(160deg, #fbeee9 0%, #f1c9c3 38%, #e2a3a0 64%, #c98580 100%);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.6),
+    inset 0 -40px 80px rgb(158 74 71 / 0.25),
+    0 30px 60px rgb(158 74 71 / 0.18);
+
+  // reflexo diagonal permanente (estático)
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(118deg, transparent 30%, rgb(255 255 255 / 0.32) 36%, transparent 44%, transparent 58%, rgb(255 255 255 / 0.18) 62%, transparent 66%);
+  }
+
+  &.mirror-shine {
+    overflow: hidden;
+  }
+}
+
+.lips__rim {
+  position: absolute;
+  inset: -14px;
+  border: 1px solid var(--c-gold);
+  border-radius: 999px 999px 0 0;
+  pointer-events: none;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -14px;
+    width: 46%;
+    height: 1px;
+    background: var(--c-gold);
+    transform: translateX(-50%);
+  }
+}
+
+// ---------- Conteúdo ----------
+.lips__grid {
+  position: relative;
+  display: grid;
+  gap: var(--space-m);
+
+  @media (min-width: 992px) {
+    grid-template-columns: 1fr minmax(420px, 0.82fr);
+    align-items: center;
+    min-height: 92vh;
+  }
+}
+
+// título sobreposto ao espelho
+.lips__title {
+  position: relative;
+  z-index: 2;
+  font-size: clamp(3rem, 0.6rem + 7.4vw, 8rem);
+  line-height: 0.92;
+  color: var(--c-ink);
+  overflow-wrap: anywhere;
+
+  @media (min-width: 992px) {
+    align-self: end;
+    margin-bottom: 4vh;
+    padding-left: 4vw;
+  }
+}
+
+.lips__panel {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 26px;
+  padding: var(--space-m);
+  background: var(--c-pearl);
+  box-shadow: var(--shadow-soft);
+
+  @media (min-width: 992px) {
+    padding: clamp(32px, 3vw, 56px);
+  }
+}
+
+.lips__points {
+  display: grid;
+  gap: 18px;
+
+  li {
+    display: grid;
+    gap: 4px;
+    padding-top: 16px;
+    border-top: 1px solid var(--c-line-light);
+  }
+
+  h3 {
+    font-size: 1.75rem;
+  }
+
+  p {
+    color: var(--c-ink-muted);
+  }
+}
+
+.lips__note {
+  font-size: var(--fs-small);
+  color: var(--c-ink-muted);
+}
+
+.lips__case {
+  @media (min-width: 992px) {
+    grid-column: 2;
+  }
+}

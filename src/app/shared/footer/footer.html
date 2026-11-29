@@ -1,0 +1,52 @@
+<footer class="footer theme-dark" data-theme="dark">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/img/logo-640.webp" alt="Laila Thomé Clinic" width="640" height="363" loading="lazy" decoding="async" />
+      <p class="footer__sig">{{ signature }}</p>
+    </div>
+
+    <div class="footer__col">
+      <h2 class="footer__title">Endereço</h2>
+      <address>
+        {{ address.street }}<br />
+        {{ address.building }} — {{ address.neighborhood }}<br />
+        {{ address.city }} – {{ address.state }}, {{ address.postalCode }}
+      </address>
+      <a class="link-line" [href]="maps.googleMaps" target="_blank" rel="noopener">Como chegar</a>
+    </div>
+
+    <nav class="footer__col" aria-label="Links rápidos">
+      <h2 class="footer__title">Navegue</h2>
+      <ul role="list" class="footer__links">
+        @for (item of nav; track item.anchor) {
+          <li><a [href]="'/#' + item.anchor" (click)="go($event, item.anchor)">{{ item.label }}</a></li>
+        }
+        <li><a routerLink="/politica-de-privacidade">Política de privacidade</a></li>
+      </ul>
+    </nav>
+
+    <div class="footer__col">
+      <h2 class="footer__title">Contato</h2>
+      <app-whatsapp-button location="footer" variant="outline-light" size="sm" />
+      @if (social.instagram) {
+        <a class="link-line" [href]="social.instagram" target="_blank" rel="noopener">Instagram {{ social.instagramHandle }}</a>
+      }
+      @if (clinic.email) {
+        <a class="link-line" [href]="'mailto:' + clinic.email">{{ clinic.email }}</a>
+      }
+    </div>
+  </div>
+
+  <div class="container footer__legal">
+    <p class="t-credential">{{ pro.identification }}</p>
+    @if (clinic.cnpj || clinic.technicalLead) {
+      <p class="t-credential">
+        {{ clinic.name }}
+        @if (clinic.cnpj) { · CNPJ {{ clinic.cnpj }} }
+        @if (clinic.technicalLead) { · Responsável técnica: {{ clinic.technicalLead }} }
+        @if (clinic.councilRegistration) { · {{ clinic.councilRegistration }} }
+      </p>
+    }
+    <p class="t-credential footer__copy">© {{ year }} {{ clinic.name }}. Todos os direitos reservados.</p>
+  </div>
+</footer>

@@ -1,0 +1,65 @@
+<header
+  class="site-header"
+  [class.is-scrolled]="scrolled()"
+  [class.is-light]="theme() === 'light' && !menuOpen()"
+  [class.menu-open]="menuOpen()"
+  (keydown)="trapFocus($event)"
+>
+  <div class="site-header__bar container">
+    <a class="site-header__logo" href="/#inicio" (click)="toTop($event)" aria-label="Laila Thomé Clinic, início">
+      <img src="/img/logo-320.webp" alt="" width="320" height="182" decoding="async" />
+    </a>
+
+    <nav class="site-header__nav" aria-label="Principal">
+      <ul role="list">
+        @for (item of nav; track item.anchor) {
+          <li>
+            <a [href]="'#' + item.anchor" (click)="go($event, item.anchor)">{{ item.label }}</a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <div class="site-header__cta">
+      <app-whatsapp-button location="header" size="sm" [variant]="theme() === 'light' && !menuOpen() ? 'dark' : 'solid'" />
+    </div>
+
+    <button
+      #menuBtn
+      type="button"
+      class="site-header__toggle"
+      [attr.aria-expanded]="menuOpen()"
+      aria-controls="menu-mobile"
+      (click)="toggleMenu()"
+    >
+      <span class="sr-only">{{ menuOpen() ? 'Fechar menu' : 'Abrir menu' }}</span>
+      <span class="site-header__toggle-lines" aria-hidden="true"><i></i><i></i></span>
+    </button>
+  </div>
+
+  <div
+    #menuPanel
+    id="menu-mobile"
+    class="mobile-menu"
+    [class.is-open]="menuOpen()"
+    [attr.aria-hidden]="!menuOpen()"
+    [attr.inert]="menuOpen() ? null : ''"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Menu"
+  >
+    <nav aria-label="Menu">
+      <ul role="list" class="mobile-menu__list">
+        @for (item of nav; track item.anchor; let i = $index) {
+          <li [style.--i]="i">
+            <a [href]="'#' + item.anchor" (click)="go($event, item.anchor)">{{ item.label }}</a>
+          </li>
+        }
+      </ul>
+    </nav>
+    <div class="mobile-menu__foot" [style.--i]="nav.length">
+      <app-whatsapp-button location="menu" size="lg" />
+      <p class="mobile-menu__sig">Resgato a conexão entre a mulher e o seu <em>reflexo</em>.</p>
+    </div>
+  </div>
+</header>

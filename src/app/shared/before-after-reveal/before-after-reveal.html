@@ -1,0 +1,66 @@
+@let c = item();
+<figure class="ba">
+  <div
+    #frame
+    class="ba__frame"
+    appMirrorShine="manual"
+    role="slider"
+    tabindex="0"
+    aria-valuemin="0"
+    aria-valuemax="100"
+    aria-valuenow="0"
+    aria-valuetext="Mostrando antes"
+    [attr.aria-label]="'Comparação antes e depois' + (c.procedure ? ': ' + c.procedure : '') + '. Use as setas para mover a linha, Enter para alternar.'"
+    [style.aspect-ratio]="c.width + ' / ' + c.height"
+    (pointerenter)="onPointerEnter($event)"
+    (pointermove)="onPointerMove($event)"
+    (pointerleave)="onPointerLeave($event)"
+    (focus)="onFocus()"
+    (keydown)="onKeydown($event)"
+  >
+    <img
+      class="ba__img"
+      [ngSrc]="c.before"
+      [ngSrcset]="c.widths.join('w, ') + 'w'"
+      [loaderParams]="{ fallback: c.width }"
+      [width]="c.width"
+      [height]="c.height"
+      [sizes]="sizes()"
+      [alt]="c.altBefore"
+      loading="lazy"
+    />
+    <div class="ba__after" aria-hidden="false">
+      <img
+        class="ba__img"
+        [ngSrc]="c.after"
+        [ngSrcset]="c.widths.join('w, ') + 'w'"
+        [loaderParams]="{ fallback: c.width }"
+        [width]="c.width"
+        [height]="c.height"
+        [sizes]="sizes()"
+        [alt]="c.altAfter"
+        loading="lazy"
+      />
+    </div>
+
+    <span class="ba__line" aria-hidden="true"></span>
+    <span class="ba__tag ba__tag--before" aria-hidden="true">Antes</span>
+    <span class="ba__tag ba__tag--after" aria-hidden="true">Depois</span>
+    <span class="ba__credential">{{ credential }}</span>
+  </div>
+
+  <button type="button" class="ba__toggle" (click)="toggle()" [attr.aria-pressed]="showingAfter()">
+    {{ showingAfter() ? 'Ver antes' : 'Ver depois' }}
+  </button>
+  <span class="sr-only" aria-live="polite">{{ announce() }}</span>
+
+  <figcaption class="ba__caption">
+    @if (c.procedure) {
+      <strong>{{ c.procedure }}</strong>
+    }
+    @if (c.caption) {
+      <span>{{ c.caption }}</span>
+    }
+    <span class="ba__note">Resultados variam de pessoa para pessoa.</span>
+  </figcaption>
+</figure>

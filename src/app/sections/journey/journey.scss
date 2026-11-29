@@ -1,0 +1,120 @@
+:host {
+  display: block;
+}
+
+.journey {
+  position: relative;
+  padding: var(--space-xl) 0;
+  overflow: hidden;
+
+  @media (min-width: 992px) and (hover: hover) and (pointer: fine) {
+    display: flex;
+    align-items: center;
+    min-height: 100vh;
+    padding: calc(var(--header-h) + 32px) 0 48px;
+  }
+}
+
+.journey__inner {
+  display: grid;
+  gap: var(--space-l);
+  width: 100%;
+}
+
+.journey__head {
+  display: grid;
+  gap: 18px;
+
+  @media (min-width: 992px) {
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+  }
+}
+
+.journey__intro {
+  max-width: 440px;
+  color: var(--c-on-dark-muted);
+
+  @media (min-width: 992px) {
+    justify-self: end;
+  }
+}
+
+// Linha de progresso (horizontal no desktop, vertical no celular, só ao lado dos passos)
+.journey__track {
+  position: relative;
+  display: grid;
+  gap: var(--space-l);
+}
+
+.journey__bar {
+  position: absolute;
+  left: 4px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--c-line-dark);
+
+  @media (min-width: 992px) {
+    position: relative;
+    left: auto;
+    width: 100%;
+    height: 1px;
+  }
+}
+
+.journey__bar-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--c-gold);
+  transform-origin: 0 0;
+}
+
+.journey__steps {
+  position: relative;
+  display: grid;
+  gap: var(--space-m);
+  padding-left: 28px;
+
+  @media (min-width: 992px) {
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(24px, 3vw, 56px);
+    padding-left: 0;
+  }
+}
+
+.journey__step {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+// Número em contorno + camada preenchida por cima (clip-path animado)
+.journey__num {
+  position: relative;
+  display: inline-block;
+  font-family: var(--f-serif);
+  font-size: clamp(5rem, 3rem + 7vw, 10rem);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+}
+
+.journey__outline {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--c-gold);
+}
+
+.journey__fill {
+  position: absolute;
+  inset: 0;
+  color: var(--c-rose);
+}
+
+.journey__title {
+  font-size: clamp(1.625rem, 1.2rem + 1vw, 2.125rem);
+}
+
+.journey__text {
+  color: var(--c-on-dark-muted);
+  max-width: 34ch;
+}

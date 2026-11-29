@@ -1,11 +1,32 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <title>DraLaila</title>
+  <title>Harmonização Facial em Salvador | Laila Thomé Clinic</title>
   <base href="/">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f0d10">
+  <meta name="color-scheme" content="light">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="/favicon.ico?v=1" sizes="48x48">
+  <link rel="icon" type="image/png" href="/favicon-96.png?v=1" sizes="96x96">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=1">
+  <link rel="manifest" href="/site.webmanifest?v=1">
+  <script>
+    // Ativa as animações CSS (hero) só com JS e sem reduced-motion; a intro só na 1ª visita da sessão.
+    (function () {
+      var d = document.documentElement;
+      try {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        d.classList.add('js-anim');
+        if (!sessionStorage.getItem('lt-intro')) {
+          d.classList.add('intro-on');
+          sessionStorage.setItem('lt-intro', '1');
+          setTimeout(function () { d.classList.remove('intro-on'); }, 1600);
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
   <app-root></app-root>
