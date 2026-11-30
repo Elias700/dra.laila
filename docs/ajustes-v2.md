@@ -56,3 +56,10 @@ Medido no navegador em 1440, 1024, 768 e 390px: `transform` final `none` e caixa
 
 \* SEO 66 só pela auditoria `is-crawlable`: `noindex` proposital enquanto `SITE.launched = false` (AGENTS.md §8).
 Sem ela, todas as auditorias de SEO passam.
+
+## Revisão (pedido do usuário)
+
+- Hero: o subtítulo "Harmonização facial em Salvador" saiu da tela (continua no `<h1>` como texto só para leitores de tela/SEO).
+- Lábios: hover nos cards (sobe 6px, sombra maior, borda dourada e ícone preenchido em rosé; só em dispositivos com mouse).
+- Sobre: removida a imagem menor sobreposta (letreiro).
+- Novo espaço: mapa removido; "Como chegar" (Google Maps e Waze) continua no card.

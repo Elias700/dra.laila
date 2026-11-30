@@ -139,25 +139,6 @@
   }
 }
 
-// detalhe do espaço sobreposto
-.about__detail {
-  position: absolute;
-  left: -8%;
-  bottom: -6%;
-  width: 34%;
-  aspect-ratio: 4 / 5;
-  border-radius: 999px 999px 8px 8px;
-  overflow: hidden;
-  border: 5px solid var(--c-pearl);
-  box-shadow: 0 16px 36px rgb(43 30 34 / 0.18);
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-}
-
 // selo girando devagar
 .about__seal {
   position: absolute;
@@ -204,7 +185,7 @@
 }
 
 .about__credential {
-  margin-top: 40px;
+  margin-top: 28px;
   color: var(--c-ink-muted);
 }
 

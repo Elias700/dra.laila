@@ -3,19 +3,18 @@ import { NgOptimizedImage } from '@angular/common';
 import { ADDRESS, MAP_LINKS, OPENING_HOURS } from '../../core/data/site-content';
 import { MirrorShineDirective, RevealDirective, ScrollAnimationService, SplitTextDirective } from '../../core/animations';
 import { WhatsappButton } from '../../shared/whatsapp-button/whatsapp-button';
-import { SafeUrlPipe } from '../../shared/safe-url.pipe';
 
 /**
  * Novo espaço (Ed. Wall Street), ajustes v2.
  * - Foto da fachada inteira (sem recorte), revelada por máscara vertical de baixo para cima;
  *   parallax vertical leve no CONTÊINER (desktop), nunca na imagem.
  * - Card de informações (endereço = NAP do JSON-LD, horário oculto sem dado, Como chegar e WhatsApp) com deslize.
- * - Selo "Novo endereço" com brilho de espelho; mapa com carregamento lazy (@defer) e filtro de cor suave.
+ * - Selo "Novo endereço" com brilho de espelho. Sem mapa (a pedido): "Como chegar" abre o Google Maps/Waze.
  * Sem JS ou com reduced-motion: tudo visível e estático.
  */
 @Component({
   selector: 'app-new-space',
-  imports: [NgOptimizedImage, WhatsappButton, SafeUrlPipe, MirrorShineDirective, RevealDirective, SplitTextDirective],
+  imports: [NgOptimizedImage, WhatsappButton, MirrorShineDirective, RevealDirective, SplitTextDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './new-space.html',
   styleUrl: './new-space.scss',

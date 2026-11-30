@@ -78,25 +78,6 @@
   }
 }
 
-// <h1> SEO: logo abaixo do título visual (nunca acima: sem eyebrow)
-.hero__seo {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  font-family: var(--f-sans);
-  font-size: clamp(0.9375rem, 0.85rem + 0.3vw, 1.125rem);
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  color: var(--c-gold-ink);
-
-  &::before {
-    content: '';
-    width: 40px;
-    height: 1px;
-    background: var(--c-gold);
-  }
-}
-
 .hero__lead {
   max-width: 34ch;
   color: var(--c-ink-muted);

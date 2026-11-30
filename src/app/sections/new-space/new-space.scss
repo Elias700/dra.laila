@@ -29,9 +29,7 @@
 
   @media (min-width: 992px) {
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-    grid-template-areas:
-      'media copy'
-      'map map';
+    grid-template-areas: 'media copy';
     column-gap: clamp(40px, 5vw, 96px);
     align-items: center;
   }
@@ -212,49 +210,3 @@
   gap: 10px;
 }
 
-// ---------- Mapa ----------
-.space__map {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 11;
-  max-height: 440px;
-  overflow: hidden;
-  border-radius: 24px;
-  background: var(--c-pearl-2);
-  border: 1px solid rgb(201 162 83 / 0.35);
-
-  @media (min-width: 992px) {
-    grid-area: map;
-    aspect-ratio: 21 / 7;
-  }
-
-  // filtro de cor suave (tons quentes da paleta)
-  iframe {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    border: 0;
-    filter: grayscale(0.35) sepia(0.18) saturate(0.95) contrast(1.02);
-  }
-}
-
-.space__map-ph {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 14px;
-  color: var(--c-ink);
-  text-decoration: none;
-  font-weight: 500;
-}
-
-.space__pin {
-  width: 18px;
-  height: 18px;
-  border-radius: 50% 50% 50% 0;
-  background: var(--c-rose-ink);
-  transform: rotate(-45deg);
-}

@@ -63,20 +63,5 @@
       </div>
     </div>
 
-    <div class="space__map">
-      @defer (on viewport) {
-        <iframe
-          [src]="maps.embed | safeUrl"
-          title="Mapa: Laila Thomé Clinic no Ed. Wall Street, Paralela, Salvador"
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
-        ></iframe>
-      } @placeholder {
-        <a class="space__map-ph" [href]="maps.googleMaps" target="_blank" rel="noopener">
-          <span class="space__pin" aria-hidden="true"></span>
-          <span>Ver no mapa · {{ address.building }}, {{ address.neighborhood }}</span>
-        </a>
-      }
-    </div>
   </div>
 </section>

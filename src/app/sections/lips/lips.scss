@@ -197,8 +197,38 @@
   }
 }
 
+// Hover: o card sobe, ganha sombra e borda dourada, e o ícone se preenche em rosé.
+// (o li sobe; o filho interno continua com a flutuação — um transform não sobrescreve o outro)
+.lips__chip {
+  transition: transform 0.5s var(--ease-expo);
+}
+
+.lips__chip-in {
+  transition: box-shadow 0.4s var(--ease-out), border-color 0.4s var(--ease-out), background-color 0.4s var(--ease-out);
+}
+
+@media (hover: hover) {
+  .lips__chip:hover {
+    transform: translateY(-6px);
+
+    .lips__chip-in {
+      background: #fff;
+      border-color: rgb(201 162 83 / 0.7);
+      box-shadow:
+        0 2px 4px rgb(158 74 71 / 0.08),
+        0 22px 44px rgb(158 74 71 / 0.18);
+    }
+
+    .lips__icon {
+      background: var(--c-rose-ink);
+      stroke: #fff;
+    }
+  }
+}
+
 .lips__icon {
   flex: none;
+  transition: background-color 0.4s var(--ease-out), stroke 0.4s var(--ease-out);
   width: 32px;
   height: 32px;
   padding: 5px;

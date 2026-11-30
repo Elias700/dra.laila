@@ -12,7 +12,7 @@
       <p class="about__motto" appSplitText [splitDelay]="0.15">Resgato a conexão entre a mulher e o seu reflexo.</p>
     </header>
 
-    <!-- Moldura de espelho em arco + detalhe sobreposto + selo girando -->
+    <!-- Moldura de espelho em arco + selo girando -->
     <figure class="about__visual">
       <div class="about__stage">
         <div class="about__outline" aria-hidden="true"></div>
@@ -29,18 +29,6 @@
           />
         </div>
 
-        <div class="about__detail" appReveal="scale" [revealDelay]="0.5">
-          <img
-            ngSrc="img/espaco-letreiro"
-            ngSrcset="480w"
-            [loaderParams]="{ fallback: 480 }"
-            width="480"
-            height="600"
-            sizes="(min-width: 992px) 12vw, 30vw"
-            alt="Letreiro iluminado da Laila Thomé Clinic na recepção"
-            loading="lazy"
-          />
-        </div>
 
         <div class="about__seal" aria-hidden="true">
           <svg class="about__seal-ring" viewBox="0 0 160 160" focusable="false">

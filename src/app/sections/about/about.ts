@@ -11,8 +11,7 @@ import {
 import { WhatsappButton } from '../../shared/whatsapp-button/whatsapp-button';
 
 /**
- * "Laila Thomé" (ajustes v2): retrato em moldura de espelho em arco (appMirrorReveal + brilho), detalhe do espaço
- * sobreposto e selo circular girando devagar (CSS, parado com prefers-reduced-motion).
+ * "Laila Thomé" (ajustes v2): retrato em moldura de espelho em arco (appMirrorReveal + brilho) e selo circular girando devagar (CSS, parado com prefers-reduced-motion).
  * Sem dados inventados: formação e cursos só aparecem quando PROFESSIONAL.education tiver itens;
  * "especialista" só com especialidade registrada (PROFESSIONAL.specialty).
  * A assinatura (public/img/assinatura-laila.svg, arquivo lazy para não pesar no HTML) é tipografia cursiva livre
