@@ -177,16 +177,15 @@ ol[role='list'] {
   line-height: 1.55;
 }
 
+// Padrão = rosé escuro (contraste >= 4.75:1 em qualquer fundo claro); o rosé claro só sobre fundos escuros.
 .t-accent {
   font-style: italic;
-  color: var(--c-rose);
+  color: var(--c-rose-ink);
 }
 
-.theme-light .t-accent,
-.theme-nude .t-accent,
-.theme-pearl-rose .t-accent,
-.theme-blush .t-accent {
-  color: var(--c-rose-ink);
+.theme-dark .t-accent,
+.theme-noir .t-accent {
+  color: var(--c-rose);
 }
 
 .t-muted {

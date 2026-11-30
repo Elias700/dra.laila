@@ -1,41 +1,92 @@
-<section id="labios" class="lips theme-nude" data-theme="light" aria-labelledby="lips-title">
-  <!-- Objeto "espelho" em CSS: arco com gradiente rosé, contorno dourado e brilho (sem foto: nítido em qualquer tela) -->
-  <div class="lips__mirror-wrap" aria-hidden="true">
-    <div class="lips__mirror" appParallax="8" [parallaxScale]="1">
-      <div class="lips__glass" appMirrorShine="enter"></div>
-      <div class="lips__rim"></div>
-    </div>
-  </div>
+<section id="labios" class="lips" data-theme="light" aria-labelledby="lips-title">
+  <!-- forma orgânica em rosé translúcido (decorativa) -->
+  <div class="lips__blob" aria-hidden="true"></div>
 
   <div class="container lips__grid">
-    <h2 id="lips-title" class="lips__title t-giant" appSplitText>Preenchimento <em class="t-accent">labial</em></h2>
+    <h2 id="lips-title" class="lips__title" appSplitText>Lábios com <em class="t-accent">naturalidade</em> e equilíbrio</h2>
 
-    <div class="lips__panel">
-      <p class="t-lead" appReveal>
-        O preenchimento labial com ácido hialurônico, substância que já existe naturalmente no corpo, trabalha o contorno,
-        a hidratação e o volume dos lábios de forma proporcional ao seu rosto.
+    <!-- Lado A: espelho oval que se abre (máscara) com o brilho de espelho -->
+    <div class="lips__visual">
+      <div class="lips__outline" aria-hidden="true"></div>
+      @if (lipsCase) {
+        <div class="lips__case">
+          <app-before-after-reveal [item]="lipsCase" sizes="(min-width: 992px) 36vw, 84vw" />
+        </div>
+      } @else {
+        <div class="lips__mirror" appMirrorReveal appMirrorShine="manual">
+          <!-- Ilustração original em linha fina: contorno de lábios que se desenha com a rolagem -->
+          <svg class="lips__art" viewBox="0 0 400 240" role="img" aria-labelledby="lips-art-title">
+            <title id="lips-art-title">Ilustração em linha fina do contorno de lábios</title>
+            <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path
+                class="lips__stroke lips__stroke--main"
+                pathLength="1"
+                d="M24 122 C70 96 118 52 160 58 C178 61 191 72 200 80 C209 72 222 61 240 58 C282 52 330 96 376 122"
+              />
+              <path
+                class="lips__stroke lips__stroke--main"
+                pathLength="1"
+                d="M24 122 C82 150 128 200 200 202 C272 200 318 150 376 122"
+              />
+              <path
+                class="lips__stroke lips__stroke--line"
+                pathLength="1"
+                d="M48 123 C96 126 140 114 170 116 C186 117 193 123 200 123 C207 123 214 117 230 116 C260 114 304 126 352 123"
+              />
+              <path class="lips__stroke lips__stroke--gold" pathLength="1" d="M150 168 C176 178 224 178 250 168" />
+            </g>
+          </svg>
+        </div>
+      }
+    </div>
+
+    <!-- Lado B: texto informativo, pontos-chave e CTA -->
+    <div class="lips__content">
+      <h3 class="lips__sub" appReveal>Preenchimento labial com ácido hialurônico</h3>
+      <p class="t-lead lips__lead" appReveal>
+        O ácido hialurônico é uma substância que o próprio corpo já produz. No preenchimento labial, ele pode trabalhar o
+        contorno, a hidratação e o volume dos lábios de forma proporcional ao seu rosto, com um resultado natural planejado
+        na avaliação, respeitando o desenho da sua boca.
       </p>
 
-      <ul class="lips__points" role="list" appReveal [appRevealChildren]="true">
-        @for (pt of points; track pt.title) {
-          <li>
-            <h3>{{ pt.title }}</h3>
-            <p>{{ pt.text }}</p>
+      <ul class="lips__chips" role="list" appReveal [appRevealChildren]="true">
+        @for (pt of points; track pt.title; let i = $index) {
+          <li class="lips__chip" [style.--d]="i">
+            <div class="lips__chip-in">
+              <svg class="lips__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                @switch (pt.icon) {
+                  @case ('contour') {
+                    <path d="M2.5 12c2.2-1.4 4.3-4.4 6.4-4.2 1.3.1 2.3.9 3.1 1.7.8-.8 1.8-1.6 3.1-1.7 2.1-.2 4.2 2.8 6.4 4.2-2.6 1.7-5.6 5-9.5 5s-6.9-3.3-9.5-5Z" />
+                    <path d="M4.5 12.1c2.5.2 5.1-.3 7.5-.3s5 .5 7.5.3" />
+                  }
+                  @case ('drop') {
+                    <path d="M12 3.5s-6 6.6-6 10.6a6 6 0 0 0 12 0c0-4-6-10.6-6-10.6Z" />
+                    <path d="M9.2 14.6a2.9 2.9 0 0 0 2.6 2.6" />
+                  }
+                  @case ('balance') {
+                    <path d="M12 4v16M7 20h10M5 7h14" />
+                    <path d="M5 7l-2.5 6a2.5 2.5 0 0 0 5 0L5 7ZM19 7l-2.5 6a2.5 2.5 0 0 0 5 0L19 7Z" />
+                  }
+                  @case ('plan') {
+                    <rect x="5" y="4.5" width="14" height="16" rx="2" />
+                    <path d="M9 4.5V3h6v1.5M8.5 10h7M8.5 13.5h7M8.5 17h4" />
+                  }
+                }
+              </svg>
+              <div>
+                <h4>{{ pt.title }}</h4>
+                <p>{{ pt.text }}</p>
+              </div>
+            </div>
           </li>
         }
       </ul>
 
-      <p class="lips__note" appReveal>A indicação, a técnica e a quantidade são definidas na avaliação. Cada caso é único.</p>
+      <p class="lips__note" appReveal>A indicação e a quantidade são definidas na avaliação.</p>
 
       <div appReveal>
-        <app-whatsapp-button location="lips" message="lips" label="Quero avaliar meus lábios" variant="dark" size="lg" />
+        <app-whatsapp-button location="lips" message="lips" label="Quero agendar minha avaliação" variant="accent" size="lg" />
       </div>
     </div>
-
-    @if (lipsCase) {
-      <div class="lips__case">
-        <app-before-after-reveal [item]="lipsCase" />
-      </div>
-    }
   </div>
 </section>
