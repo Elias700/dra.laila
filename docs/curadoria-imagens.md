@@ -49,12 +49,12 @@ Arquivos gerados por `npm run images` (`scripts/process-images.mjs`) em `public/
 | Intro, header, rodapé | `logo-320/640.webp`, `monograma-160.webp` | Logo | Logo limpa (pixels de alfa ~0 zerados) |
 | **Hero** | `laila-hero-{432,480,648,866}.webp` | Foto da mesa | Busto em arco de espelho; corta o letreiro antigo e o notebook. Única com `priority` (LCP) |
 | Manifesto | — | — | Só tipografia |
-| Harmonização (lista interativa) | `espaco-letreiro`, `espaco-recepcao`, `espaco-marmore` | `snapinsta` | Só recortes com resolução suficiente para a moldura grande |
-| Preenchimento labial | — (espelho em CSS) | — | **Falta foto de lábios** (ver §5). O "espelho" rosé em CSS substitui, nítido em qualquer tela |
-| Resultados (sem casos autorizados) | `espaco-nicho-escultura`, `detalhe-flores` | `snapinsta`, foto da mesa | Detalhes exibidos pequenos (originais de baixa resolução) |
+| Harmonização (lista interativa) | `espaco-letreiro`, `espaco-recepcao`, `espaco-marmore` (ajustes v2: recortes 4:5) | `snapinsta` | Recortes no formato exato da moldura, com a composição inteira (sem zoom nem corte) |
+| Preenchimento labial | — (ilustração SVG original em linha fina) | — | **Falta foto de lábios** (ver §5). O contorno de lábios se desenha com a rolagem dentro do espelho oval |
+| Resultados (sem casos autorizados) | `espaco-nicho-escultura` (nichos inteiros), `detalhe-flores` (arranjo com o vaso) | `snapinsta`, foto da mesa | aspect-ratio = proporção real do recorte; larguras máximas pequenas (originais de baixa resolução) |
 | Resultados (com autorização) | `cases/exemploN-{antes,depois}-*.webp` | `exemplo1–3` | Bloqueados (`consentConfirmed: false`) |
-| Sobre | `laila-sobre-{480,800,1320}.webp` | `snapinsta` | Laila em pé na recepção, letreiro ao fundo |
-| Novo espaço | `espaco-letreiro` | `snapinsta` | Repete o 1º item da Harmonização (seções distantes). Trocar quando chegarem fotos do espaço |
+| Sobre | `laila-retrato-{480,800,1100}.webp` + detalhe `espaco-letreiro-480` | `Retrato Elegante com Blazer Branco.png` | Ajustes v2: o usuário confirmou que o retrato é a Laila. 4:5 com folga transparente no topo, sobre fundo blush |
+| Novo espaço | `espaco-predio-{480,676}.webp` | `public/img/local-da-clinica.jpeg` | Fachada do Wall Street Empresarial, inteira. Original de só 676×747 e com aparência de filtro/pintura: pedir foto real em alta |
 | CTA final | `laila-hero` (recorte oval menor) | Foto da mesa | Retoma o hero, como pede o prompt |
 | Compartilhamento | `og-image.jpg` 1200×630 | Logo + foto da mesa | — |
 

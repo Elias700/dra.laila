@@ -9,7 +9,7 @@
   min-height: 100svh;
   overflow: hidden;
   display: flex;
-  padding: calc(var(--header-h) + env(safe-area-inset-top) + 8px) 0 calc(88px + env(safe-area-inset-bottom));
+  padding: calc(var(--header-h) + env(safe-area-inset-top) + 8px) 0 calc(80px + env(safe-area-inset-bottom));
 
   @media (min-width: 992px) {
     padding-bottom: calc(56px + env(safe-area-inset-bottom));
@@ -122,6 +122,11 @@
 
 .hero__link {
   color: var(--c-ink);
+
+  // celular: só título, frase curta e CTA (o link quebrava para uma 2ª linha e empurrava a hero além de 100svh)
+  @media (max-width: 599px) {
+    display: none;
+  }
 }
 
 // ---------- Moldura de espelho ----------

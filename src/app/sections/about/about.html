@@ -132,9 +132,15 @@
 
       <div class="about__sign-row">
         <!-- assinatura em curvas (fonte cursiva livre), que se "escreve" da esquerda para a direita -->
-        <svg class="about__signature" [attr.viewBox]="signatureViewBox" role="img" aria-label="Assinatura: Laila Thomé">
-          <path [attr.d]="signaturePath" />
-        </svg>
+        <img
+          class="about__signature"
+          src="/img/assinatura-laila.svg"
+          alt="Assinatura: Laila Thomé"
+          width="509"
+          height="134"
+          loading="lazy"
+          decoding="async"
+        />
         <div appReveal>
           <app-whatsapp-button location="about" label="Agende uma avaliação com a Laila" variant="accent" size="lg" />
         </div>

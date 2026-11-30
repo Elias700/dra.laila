@@ -9,14 +9,14 @@ import {
   SplitTextDirective,
 } from '../../core/animations';
 import { WhatsappButton } from '../../shared/whatsapp-button/whatsapp-button';
-import { SIGNATURE_PATH, SIGNATURE_VIEWBOX } from '../../shared/icons/signature-path';
 
 /**
  * "Laila Thomé" (ajustes v2): retrato em moldura de espelho em arco (appMirrorReveal + brilho), detalhe do espaço
  * sobreposto e selo circular girando devagar (CSS, parado com prefers-reduced-motion).
  * Sem dados inventados: formação e cursos só aparecem quando PROFESSIONAL.education tiver itens;
  * "especialista" só com especialidade registrada (PROFESSIONAL.specialty).
- * A assinatura é tipografia cursiva livre convertida em curvas (não é a assinatura real) e se "escreve" no scroll.
+ * A assinatura (public/img/assinatura-laila.svg, arquivo lazy para não pesar no HTML) é tipografia cursiva livre
+ * convertida em curvas (não é a assinatura real) e se "escreve" no scroll.
  */
 @Component({
   selector: 'app-about',
@@ -27,8 +27,6 @@ import { SIGNATURE_PATH, SIGNATURE_VIEWBOX } from '../../shared/icons/signature-
 })
 export class About {
   protected readonly pro = PROFESSIONAL;
-  protected readonly signaturePath = SIGNATURE_PATH;
-  protected readonly signatureViewBox = SIGNATURE_VIEWBOX;
   protected readonly pillars = [
     { icon: 'listen', title: 'Escuta', text: 'Entender o que você sente diante do espelho antes de qualquer indicação.' },
     { icon: 'leaf', title: 'Naturalidade', text: 'Realçar traços que já são seus, sem padrão imposto.' },
@@ -42,7 +40,7 @@ export class About {
 
     afterNextRender(() => {
       anim.animate(host, destroyRef, ({ gsap }) => {
-        const sig = host.querySelector<SVGElement>('.about__signature');
+        const sig = host.querySelector<HTMLElement>('.about__signature');
         if (!sig) return;
         gsap.fromTo(
           sig,
