@@ -1,58 +1,101 @@
-<section id="sobre" class="about theme-light section" data-theme="light" aria-labelledby="about-title">
+<section id="sobre" class="about section" data-theme="light" aria-labelledby="about-title">
+  <!-- formas orgânicas em blush translúcido + linha fina dourada (decorativas) -->
+  <div class="about__shape about__shape--a" aria-hidden="true"></div>
+  <div class="about__shape about__shape--b" aria-hidden="true"></div>
+  <svg class="about__gold-line" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path d="M-20 170 C 300 60, 620 210, 900 120 S 1320 40, 1460 90" />
+  </svg>
+
   <div class="container about__grid">
-    <h2 id="about-title" class="about__name t-giant" appSplitText="chars">Laila <em class="t-accent">Thomé</em></h2>
+    <header class="about__head">
+      <h2 id="about-title" class="about__name" appSplitText>Laila <em class="t-accent">Thomé</em></h2>
+      <p class="about__motto" appSplitText [splitDelay]="0.15">Resgato a conexão entre a mulher e o seu reflexo.</p>
+    </header>
 
-    <figure class="about__portrait">
-      <div class="about__mirror">
-      <div class="about__outline" aria-hidden="true"></div>
-      <div class="about__frame" appMirrorReveal appMirrorShine="manual">
-        <img
+    <!-- Moldura de espelho em arco + detalhe sobreposto + selo girando -->
+    <figure class="about__visual">
+      <div class="about__stage">
+        <div class="about__outline" aria-hidden="true"></div>
+        <div class="about__frame" appMirrorReveal appMirrorShine="manual">
+          <img
+            ngSrc="img/laila-retrato"
+            ngSrcset="480w, 800w, 1100w"
+            [loaderParams]="{ fallback: 1100 }"
+            width="1100"
+            height="1375"
+            sizes="(min-width: 992px) 34vw, 80vw"
+            alt="Laila Thomé, de blazer branco, com a mão apoiada no queixo, olhando para a câmera"
+            loading="lazy"
+          />
+        </div>
 
-          ngSrc="img/laila-sobre"
-          ngSrcset="480w, 800w, 1320w"
-          [loaderParams]="{ fallback: 1320 }"
-          width="1320"
-          height="1760"
-          sizes="(min-width: 992px) 36vw, 84vw"
-          alt="Laila Thomé na recepção da clínica, ao lado do letreiro iluminado Laila Thomé Clinic"
-          loading="lazy"
-        />
-      </div>
+        <div class="about__detail" appReveal="scale" [revealDelay]="0.5">
+          <img
+            ngSrc="img/espaco-letreiro"
+            ngSrcset="480w"
+            [loaderParams]="{ fallback: 480 }"
+            width="480"
+            height="600"
+            sizes="(min-width: 992px) 12vw, 30vw"
+            alt="Letreiro iluminado da Laila Thomé Clinic na recepção"
+            loading="lazy"
+          />
+        </div>
+
+        <div class="about__seal" aria-hidden="true">
+          <svg class="about__seal-ring" viewBox="0 0 160 160" focusable="false">
+            <defs>
+              <path id="about-seal-path" d="M80 80 m-62 0 a62 62 0 1 1 124 0 a62 62 0 1 1 -124 0" />
+            </defs>
+            <text textLength="386" lengthAdjust="spacing"><textPath href="#about-seal-path" textLength="386" lengthAdjust="spacing">Laila Thomé Clinic · Salvador ·</textPath></text>
+          </svg>
+          <img class="about__seal-mark" src="/img/monograma-160.webp" alt="" width="200" height="160" decoding="async" loading="lazy" />
+        </div>
       </div>
       <figcaption class="about__credential t-credential">{{ pro.identification }}</figcaption>
     </figure>
 
     <div class="about__text">
       <p class="about__lead t-lead" appReveal>
-        Eu acredito que cuidar da beleza é, antes de tudo, cuidar da relação de uma mulher com a própria imagem. Por isso,
-        o meu trabalho não começa pelo procedimento: começa pela escuta.
+        Eu acredito que cuidar da beleza é, antes de tudo, cuidar da relação de uma mulher com a própria imagem. Por isso, o
+        meu trabalho não começa pelo procedimento: começa pela escuta e por olhar o rosto como um todo.
       </p>
       <p appReveal>
-        Resgatar a conexão entre a mulher e o seu reflexo é a minha forma de enxergar a harmonização facial. É olhar para o
-        rosto como um todo, entender o que incomoda e o que deve ser preservado, e propor só o que respeita quem você é.
+        Naturalidade, para mim, é realçar o que já é seu. Cada plano é feito com calma, explicado com clareza e conduzido com
+        o cuidado de quem acompanha você antes, durante e depois.
       </p>
 
-      <div class="about__duo" appReveal [appRevealChildren]="true">
-        <div class="about__reg">
-          <span class="about__reg-label">Enfermagem</span>
-          <strong>{{ pro.coren }}</strong>
-          <p>Cuidado integral, olhar clínico e atenção à saúde em cada etapa do atendimento.</p>
+      <!-- Dupla formação -->
+      <div class="about__duo-block">
+        <h3 class="about__h3" appReveal>Dupla formação</h3>
+        <div class="about__duo" appReveal [appRevealChildren]="true">
+          <div class="about__reg">
+            <svg class="about__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" />
+              <path d="M5.5 12.5h3l1.5-2.5 2 4 1.5-2h5" />
+            </svg>
+            <span class="about__reg-label">Enfermagem</span>
+            <strong>{{ pro.coren }}</strong>
+          </div>
+          <div class="about__reg">
+            <svg class="about__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path
+                d="M7.5 4C5 4 4 6 4 8c0 3 1.5 4 2 7 .4 2.6 1 5 2.2 5 1.3 0 1.3-3.5 3.8-3.5s2.5 3.5 3.8 3.5c1.2 0 1.8-2.4 2.2-5 .5-3 2-4 2-7 0-2-1-4-3.5-4-2 0-2.7 1-4.5 1S9.5 4 7.5 4Z"
+              />
+            </svg>
+            <span class="about__reg-label">Odontologia</span>
+            <strong>{{ pro.cro }}</strong>
+          </div>
         </div>
-        <div class="about__reg">
-          <span class="about__reg-label">Odontologia</span>
-          <strong>{{ pro.cro }}</strong>
-          <p>Conhecimento de anatomia e da região orofacial aplicado ao planejamento do rosto.</p>
-        </div>
+        <p class="about__duo-text" appReveal>
+          {{ pro.specialty ? pro.specialty : pro.practiceArea }}. Duas formações na saúde somadas num mesmo olhar: o cuidado
+          integral com a paciente e o conhecimento da anatomia do rosto, a serviço de um atendimento seguro.
+        </p>
       </div>
-
-      <p class="about__area" appReveal>
-        {{ pro.specialty ? pro.specialty : pro.practiceArea }}. Enfermeira e cirurgiã-dentista: uma dupla formação a serviço
-        de um atendimento cuidadoso e seguro.
-      </p>
 
       @if (pro.education.length) {
         <div class="about__edu" appReveal>
-          <h3 class="t-h3">Formação</h3>
+          <h3 class="about__h3">Formação</h3>
           <ul role="list">
             @for (e of pro.education; track e) {
               <li>{{ e }}</li>
@@ -61,8 +104,40 @@
         </div>
       }
 
-      <div appReveal>
-        <app-whatsapp-button location="about" label="Agendar com a Laila" variant="dark" />
+      <!-- 3 pilares do atendimento -->
+      <ul class="about__pillars" role="list" appReveal [appRevealChildren]="true" aria-label="Pilares do atendimento">
+        @for (p of pillars; track p.title) {
+          <li>
+            <svg class="about__icon about__icon--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              @switch (p.icon) {
+                @case ('listen') {
+                  <path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-8l-4 3.5V16H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z" />
+                  <path d="M8.5 9.5h7M8.5 12.5h4.5" />
+                }
+                @case ('leaf') {
+                  <path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14Z" />
+                  <path d="M5 19l8-8" />
+                }
+                @case ('shield') {
+                  <path d="M12 3.5 5 6v5.5c0 4.2 3 7.6 7 9 4-1.4 7-4.8 7-9V6l-7-2.5Z" />
+                  <path d="m9 12 2 2 4-4" />
+                }
+              }
+            </svg>
+            <h4>{{ p.title }}</h4>
+            <p>{{ p.text }}</p>
+          </li>
+        }
+      </ul>
+
+      <div class="about__sign-row">
+        <!-- assinatura em curvas (fonte cursiva livre), que se "escreve" da esquerda para a direita -->
+        <svg class="about__signature" [attr.viewBox]="signatureViewBox" role="img" aria-label="Assinatura: Laila Thomé">
+          <path [attr.d]="signaturePath" />
+        </svg>
+        <div appReveal>
+          <app-whatsapp-button location="about" label="Agende uma avaliação com a Laila" variant="accent" size="lg" />
+        </div>
       </div>
     </div>
   </div>

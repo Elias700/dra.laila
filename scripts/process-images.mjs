@@ -11,13 +11,13 @@ const SRC = {
   logo: path.join(PUB, 'Logo Dourado Laila Thomé Clinic.png'),
   mesa: path.join(PUB, 'Retrato Profissional em Clínica Estética.png'),
   recepcao: path.join(PUB, 'snapinsta-1795971405915.jpg'),
+  blazer: path.join(PUB, 'Retrato Elegante com Blazer Branco.png'),
 };
 const NOIR = { r: 15, g: 13, b: 16, alpha: 1 };
 
 /** Recortes editoriais: [nome, origem, {left, top, width, height}, larguras geradas] */
 const CROPS = [
   ['laila-hero', SRC.mesa, { left: 128, top: 320, width: 866, height: 1082 }, [432, 480, 648, 866]],
-  ['laila-sobre', SRC.recepcao, { left: 2380, top: 560, width: 1320, height: 1760 }, [480, 800, 1320]],
   // Ajustes v2: recortes no formato exato das molduras (4:5), com a composição inteira (letreiro completo,
   // nichos inteiros) — a moldura nunca precisa cortar nem ampliar a imagem.
   ['espaco-letreiro', SRC.recepcao, { left: 2990, top: 150, width: 1106, height: 1382 }, [480, 800, 1106]],
@@ -175,9 +175,31 @@ async function ogImage(logoTrimmed) {
   console.log('  og-image.jpg 1200x630');
 }
 
+/**
+ * Retrato da seção "Laila Thomé" (ajustes v2): foto do blazer branco, confirmada pelo usuário como sendo a Laila.
+ * O PNG tem fundo transparente; ganha 160px transparentes no topo para o arco da moldura não cortar o cabelo,
+ * e é recortado em 4:5 (formato da moldura). O fundo blush vem do CSS. WebP com alfa.
+ */
+async function portrait() {
+  console.log('Retrato (Sobre)');
+  // em 2 passos: no mesmo pipeline o sharp aplicaria o extract antes do extend
+  const padded = await sharp(SRC.blazer)
+    .extend({ top: 160, background: { r: 0, g: 0, b: 0, alpha: 0 } })
+    .png()
+    .toBuffer();
+  const base = await sharp(padded)
+    .extract({ left: 77, top: 0, width: 1100, height: 1375 })
+    .png()
+    .toBuffer();
+  for (const w of [480, 800, 1100]) {
+    await save(sharp(base).resize({ width: w }).webp({ quality: 82, alphaQuality: 90, effort: 5 }), `laila-retrato-${w}.webp`);
+  }
+}
+
 if (!existsSync(OUT)) await mkdir(OUT, { recursive: true });
 await mkdir(path.join(OUT, 'cases'), { recursive: true });
 await crops();
+await portrait();
 const { trimmed } = await logo();
 await cases();
 await ogImage(trimmed);
