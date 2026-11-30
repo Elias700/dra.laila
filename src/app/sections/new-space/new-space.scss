@@ -2,84 +2,182 @@
   display: block;
 }
 
+.space {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(60% 50% at 90% 10%, rgb(255 255 255 / 0.7), transparent 70%),
+    var(--c-blush);
+  color: var(--c-ink);
+}
+
+.space__shape {
+  position: absolute;
+  right: -14%;
+  top: 22%;
+  width: min(70vw, 760px);
+  aspect-ratio: 1.15;
+  border-radius: 46% 54% 38% 62% / 55% 45% 55% 45%;
+  background: rgb(226 163 160 / 0.2);
+  pointer-events: none;
+}
+
 .space__grid {
+  position: relative;
   display: grid;
-  gap: var(--space-m);
+  gap: var(--space-l);
 
   @media (min-width: 992px) {
-    grid-template-columns: 1.2fr 0.8fr;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
     grid-template-areas:
-      'title photo'
-      'info photo'
+      'media copy'
       'map map';
-    column-gap: clamp(40px, 6vw, 120px);
-    row-gap: var(--space-l);
+    column-gap: clamp(40px, 5vw, 96px);
+    align-items: center;
   }
 }
 
-// composição tipográfica: o nome do edifício é o protagonista
-.space__title {
-  @media (min-width: 992px) { grid-area: title; }
-  display: grid;
-  gap: 4px;
+// ---------- Foto do prédio ----------
+.space__media {
+  // celular: quase full-bleed (encosta nas bordas da tela)
+  margin-inline: calc(var(--gutter) * -1);
+
+  @media (min-width: 600px) {
+    margin-inline: 0;
+  }
+
+  @media (min-width: 992px) {
+    grid-area: media;
+  }
 }
 
-.space__kicker-line {
-  font-family: var(--f-serif);
-  font-size: clamp(1.75rem, 1.2rem + 2vw, 3rem);
-  font-style: italic;
-  color: var(--c-ink-muted);
+.space__parallax {
+  position: relative;
 }
 
-.space__building {
-  font-family: var(--f-serif);
-  font-size: clamp(3.75rem, 1rem + 11vw, 11rem);
-  line-height: 0.88;
-  letter-spacing: -0.03em;
-  @media (min-width: 600px) { white-space: nowrap; }
-}
-
+// Proporção real do arquivo (676x747): a fachada aparece inteira, sem corte.
 .space__photo {
-  @media (min-width: 992px) { grid-area: photo; }
-  justify-self: center;
-  width: min(100%, 420px);
-  aspect-ratio: 4 / 5;
-  border-radius: var(--r-arch); // espelho em arco
+  position: relative;
+  aspect-ratio: 676 / 747;
   overflow: hidden;
-  outline: 1px solid var(--c-gold);
-  outline-offset: 12px;
-  background: var(--c-pearl-2);
+  background: var(--c-blush-2);
+
+  @media (min-width: 600px) {
+    border-radius: 28px;
+    box-shadow: 0 30px 70px rgb(43 30 34 / 0.16);
+  }
 
   img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: 50% 50%;
   }
 
-  @media (min-width: 992px) {
-    align-self: center;
+  // gradiente suave na base
+  &::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 28%;
+    background: linear-gradient(180deg, rgb(43 30 34 / 0), rgb(43 30 34 / 0.32));
+    pointer-events: none;
   }
 }
 
-.space__info {
-  @media (min-width: 992px) { grid-area: info; }
+.space__badge {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: var(--r-pill);
+  background: var(--c-pearl);
+  border: 1px solid var(--c-gold);
+  color: var(--c-rose-ink);
+  font-family: var(--f-serif);
+  font-size: 1.125rem;
+  font-style: italic;
+  font-weight: 500;
+  box-shadow: 0 10px 24px rgb(43 30 34 / 0.14);
+  --shine-core: 0.9;
+  --shine-edge: 0.35;
+
+  @media (min-width: 600px) {
+    top: 24px;
+    left: 24px;
+  }
+}
+
+// ---------- Texto ----------
+.space__copy {
   display: grid;
-  gap: 24px;
-  align-content: start;
-  max-width: 560px;
+  gap: 18px;
+  align-content: center;
+
+  @media (min-width: 992px) {
+    grid-area: copy;
+  }
+}
+
+.space__title {
+  max-width: 14ch;
+  font-family: var(--f-serif);
+  font-size: clamp(2.25rem, 1.2rem + 3.4vw, 4.25rem);
+  line-height: 1;
+}
+
+// o nome do edifício em destaque (tipografia gigante sólida: contraste 14:1)
+.space__building {
+  font-family: var(--f-serif);
+  font-size: clamp(3rem, 0.8rem + 8vw, 7.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+
+  @media (min-width: 600px) {
+    white-space: nowrap;
+  }
+}
+
+.space__lead {
+  max-width: 46ch;
+  color: var(--c-ink-muted);
+}
+
+// ---------- Card de informações ----------
+.space__card {
+  display: grid;
+  gap: 22px;
+  margin-top: 8px;
+  padding: clamp(22px, 2.4vw, 34px);
+  border-radius: 24px;
+  background: var(--c-pearl);
+  box-shadow:
+    0 1px 2px rgb(43 30 34 / 0.06),
+    0 24px 50px rgb(158 74 71 / 0.14);
+}
+
+.space__card-label {
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--c-rose-ink);
 }
 
 .space__address {
   display: grid;
   gap: 2px;
   font-style: normal;
-  padding-left: 18px;
+  padding-left: 16px;
   border-left: 1px solid var(--c-gold);
 
   strong {
     font-family: var(--f-serif);
     font-size: 1.75rem;
     font-weight: 500;
+    line-height: 1.15;
   }
 }
 
@@ -103,32 +201,41 @@
 }
 
 .space__actions {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
   gap: 12px;
+  justify-items: start;
 }
 
+.space__routes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+// ---------- Mapa ----------
 .space__map {
-  @media (min-width: 992px) { grid-area: map; }
   position: relative;
-  aspect-ratio: 16 / 10;
-  max-height: 460px;
   width: 100%;
+  aspect-ratio: 16 / 11;
+  max-height: 440px;
   overflow: hidden;
+  border-radius: 24px;
   background: var(--c-pearl-2);
-  border: 1px solid var(--c-line-light);
+  border: 1px solid rgb(201 162 83 / 0.35);
 
   @media (min-width: 992px) {
-    aspect-ratio: 21 / 8;
+    grid-area: map;
+    aspect-ratio: 21 / 7;
   }
 
+  // filtro de cor suave (tons quentes da paleta)
   iframe {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     border: 0;
-    filter: grayscale(0.35) contrast(1.02);
+    filter: grayscale(0.35) sepia(0.18) saturate(0.95) contrast(1.02);
   }
 }
 

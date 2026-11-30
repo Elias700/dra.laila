@@ -1,55 +1,65 @@
-<section id="novo-espaco" class="space theme-nude section" data-theme="light" data-hide-fab aria-labelledby="space-title">
-  <div class="container space__grid">
-    <h2 id="space-title" class="space__title" appSplitText>
-      <span class="space__kicker-line">Um novo espaço no</span>
-      <span class="space__building">Ed. Wall <em class="t-accent">Street</em></span>
-    </h2>
+<section id="novo-espaco" class="space section" data-theme="light" data-hide-fab aria-labelledby="space-title">
+  <div class="space__shape" aria-hidden="true"></div>
 
-    <div class="space__photo" appMirrorReveal appMirrorShine="manual">
-      <img
-        ngSrc="img/espaco-letreiro"
-        ngSrcset="480w, 985w"
-        [loaderParams]="{ fallback: 985 }"
-        width="985"
-        height="1210"
-        sizes="(min-width: 992px) 26vw, 70vw"
-        alt="Letreiro circular iluminado da Laila Thomé Clinic na recepção do novo espaço"
-        loading="lazy"
-        class="space__img"
-      />
+  <div class="container space__grid">
+    <!-- Foto do prédio: revela de baixo para cima (o prédio "subindo"), parallax leve no contêiner -->
+    <div class="space__media">
+      <div class="space__parallax">
+        <div class="space__photo">
+          <img
+            ngSrc="img/espaco-predio"
+            ngSrcset="480w, 676w"
+            [loaderParams]="{ fallback: 676 }"
+            width="676"
+            height="747"
+            sizes="(min-width: 992px) 46vw, 100vw"
+            alt="Fachada do edifício Wall Street Empresarial, na Paralela, em Salvador, com a escadaria de entrada"
+            loading="lazy"
+          />
+        </div>
+        <span class="space__badge" appMirrorShine="enter">Novo endereço</span>
+      </div>
     </div>
 
-    <div class="space__info">
-      <p class="t-lead" appReveal>
-        A Laila Thomé Clinic agora atende em um espaço pensado para receber você com conforto, privacidade e calma, na
-        Paralela.
+    <div class="space__copy">
+      <h2 id="space-title" class="space__title" appSplitText>Um novo espaço para <em class="t-accent">cuidar de você</em></h2>
+      <p class="space__building" appSplitText [splitDelay]="0.1">Ed. Wall <em class="t-accent">Street</em></p>
+      <p class="t-lead space__lead" appReveal>
+        A Laila Thomé Clinic agora atende no Ed. Wall Street, na Paralela, em um espaço pensado para receber você com
+        conforto, privacidade e calma.
       </p>
 
-      <address class="space__address" appReveal>
-        <strong>{{ address.street }}</strong>
-        <span>{{ address.building }} — {{ address.neighborhood }}</span>
-        <span>{{ address.city }} – {{ address.state }}, {{ address.postalCode }}</span>
-      </address>
+      <!-- Card de informações -->
+      <div class="space__card">
+        <address class="space__address">
+          <span class="space__card-label">Endereço</span>
+          <strong>{{ address.street }}</strong>
+          <span>{{ address.building }} — {{ address.neighborhood }}</span>
+          <span>{{ address.city }} – {{ address.state }}, {{ address.postalCode }}</span>
+        </address>
 
-      @if (hours.length) {
-        <dl class="space__hours" appReveal>
-          @for (h of hours; track h.days) {
-            <div>
-              <dt>{{ h.days }}</dt>
-              <dd>{{ h.hours }}</dd>
-            </div>
-          }
-        </dl>
-      }
+        @if (hours.length) {
+          <dl class="space__hours">
+            @for (h of hours; track h.days) {
+              <div>
+                <dt>{{ h.days }}</dt>
+                <dd>{{ h.hours }}</dd>
+              </div>
+            }
+          </dl>
+        }
 
-      <div class="space__actions" appReveal>
-        <app-whatsapp-button location="new-space" label="Agendar no novo espaço" variant="dark" />
-        <a class="btn btn--outline-dark btn--sm" [href]="maps.googleMaps" target="_blank" rel="noopener" data-cta="maps-google">
-          Como chegar · Google Maps
-        </a>
-        <a class="btn btn--outline-dark btn--sm" [href]="maps.waze" target="_blank" rel="noopener" data-cta="maps-waze">
-          Como chegar · Waze
-        </a>
+        <div class="space__actions">
+          <app-whatsapp-button location="new-space" label="Agendar avaliação" variant="accent" />
+          <div class="space__routes" role="group" aria-label="Como chegar">
+            <a class="btn btn--outline-dark btn--sm" [href]="maps.googleMaps" target="_blank" rel="noopener" data-cta="maps-google">
+              Como chegar · Google Maps
+            </a>
+            <a class="btn btn--outline-dark btn--sm" [href]="maps.waze" target="_blank" rel="noopener" data-cta="maps-waze">
+              Como chegar · Waze
+            </a>
+          </div>
+        </div>
       </div>
     </div>
 

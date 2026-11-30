@@ -12,6 +12,7 @@ const SRC = {
   mesa: path.join(PUB, 'Retrato Profissional em Clínica Estética.png'),
   recepcao: path.join(PUB, 'snapinsta-1795971405915.jpg'),
   blazer: path.join(PUB, 'Retrato Elegante com Blazer Branco.png'),
+  predio: path.join(PUB, 'img', 'local-da-clinica.jpeg'),
 };
 const NOIR = { r: 15, g: 13, b: 16, alpha: 1 };
 
@@ -196,10 +197,19 @@ async function portrait() {
   }
 }
 
+/** Fachada do Ed. Wall Street (Novo espaço): foto inteira, sem recorte. Original de 676x747 (baixa resolução). */
+async function building() {
+  console.log('Prédio (Novo espaço)');
+  for (const w of [480, 676]) {
+    await save(webp(sharp(SRC.predio).resize({ width: w }), 82), `espaco-predio-${w}.webp`);
+  }
+}
+
 if (!existsSync(OUT)) await mkdir(OUT, { recursive: true });
 await mkdir(path.join(OUT, 'cases'), { recursive: true });
 await crops();
 await portrait();
+await building();
 const { trimmed } = await logo();
 await cases();
 await ogImage(trimmed);
