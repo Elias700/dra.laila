@@ -3,7 +3,7 @@ import { ScrollAnimationService } from './scroll-animation.service';
 
 /**
  * Revelação de imagem por máscara diagonal (port de animateSlide do clone):
- * clip-path em polígono + imagem interna de scale 1.35 → 1.
+ * clip-path em polígono + imagem interna de scale 1.12 → 1 (termina em scale(1): clearProps).
  */
 @Directive({ selector: '[appImageMask]' })
 export class ImageMaskDirective {
@@ -25,7 +25,7 @@ export class ImageMaskDirective {
             : 'polygon(100% 0%, 100% 0%, 100% 100%, 125% 100%)';
         const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 85%', once: true }, delay: this.maskDelay() });
         tl.fromTo(el, { clipPath: from }, { clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)', duration: 1, ease: 'inOut', clearProps: 'clipPath' });
-        if (inner) tl.fromTo(inner, { scale: 1.35 }, { scale: 1, duration: 1.1, ease: 'inOut', clearProps: 'transform' }, 0);
+        if (inner) tl.fromTo(inner, { scale: 1.12 }, { scale: 1, duration: 1.1, ease: 'inOut', clearProps: 'transform' }, 0);
       });
     });
   }

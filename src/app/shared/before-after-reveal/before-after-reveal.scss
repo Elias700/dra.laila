@@ -12,7 +12,8 @@
   --pos: 0%;
   position: relative;
   overflow: hidden;
-  border-radius: 999px 999px 4px 4px; // espelho em arco
+  // Espelho em arco suave: o semicírculo completo (999px) cortava testa e cabelo nas fotos verticais.
+  border-radius: 50% 50% 6px 6px / 16% 16% 6px 6px;
   background: var(--c-noir-2);
   cursor: ew-resize;
   touch-action: pan-y;
@@ -25,12 +26,13 @@
   }
 }
 
+// ANTES e DEPOIS: mesmo arquivo-base, mesma caixa e mesma proporção do arquivo => sem zoom nem corte.
 .ba__img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   pointer-events: none;
 }
 

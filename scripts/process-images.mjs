@@ -18,12 +18,14 @@ const NOIR = { r: 15, g: 13, b: 16, alpha: 1 };
 const CROPS = [
   ['laila-hero', SRC.mesa, { left: 128, top: 320, width: 866, height: 1082 }, [432, 480, 648, 866]],
   ['laila-sobre', SRC.recepcao, { left: 2380, top: 560, width: 1320, height: 1760 }, [480, 800, 1320]],
-  ['espaco-letreiro', SRC.recepcao, { left: 3075, top: 210, width: 985, height: 1210 }, [480, 985]],
-  ['espaco-nicho-escultura', SRC.recepcao, { left: 1690, top: 1250, width: 300, height: 427 }, [300]],
-  ['espaco-marmore', SRC.recepcao, { left: 0, top: 2330, width: 2380, height: 930 }, [800, 1400, 2200]],
-  ['espaco-recepcao', SRC.recepcao, { left: 1180, top: 380, width: 1380, height: 1840 }, [480, 800, 1380]],
+  // Ajustes v2: recortes no formato exato das molduras (4:5), com a composição inteira (letreiro completo,
+  // nichos inteiros) — a moldura nunca precisa cortar nem ampliar a imagem.
+  ['espaco-letreiro', SRC.recepcao, { left: 2990, top: 150, width: 1106, height: 1382 }, [480, 800, 1106]],
+  ['espaco-nicho-escultura', SRC.recepcao, { left: 1330, top: 560, width: 680, height: 1160 }, [340, 680]],
+  ['espaco-marmore', SRC.recepcao, { left: 560, top: 2330, width: 744, height: 930 }, [480, 744]],
+  ['espaco-recepcao', SRC.recepcao, { left: 1180, top: 300, width: 1200, height: 1500 }, [480, 800, 1200]],
   ['espaco-lustre', SRC.recepcao, { left: 1560, top: 0, width: 930, height: 340 }, [930]],
-  ['detalhe-flores', SRC.mesa, { left: 790, top: 520, width: 250, height: 380 }, [250]],
+  ['detalhe-flores', SRC.mesa, { left: 745, top: 530, width: 300, height: 470 }, [300]], // arranjo inteiro, com o vaso
 ];
 
 const webp = (img, q = 78) => img.webp({ quality: q, effort: 5, smartSubsample: true });

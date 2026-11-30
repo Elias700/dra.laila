@@ -120,33 +120,33 @@ export const SERVICES: readonly Service[] = [
  */
 export const CONFIRMED_FACIAL_PROCEDURES: readonly string[] = [];
 
-/** Pilares da harmonização (lista interativa da seção). */
+/** Pilares da harmonização (lista interativa da seção). Todas as imagens são recortes 4:5 = formato da moldura. */
 export const FACIAL_PILLARS = [
   {
     title: 'Avaliação global',
     text: 'O rosto é observado como um todo: proporções, expressões e a forma como você se vê. Nada é analisado isoladamente.',
     image: 'img/espaco-letreiro',
-    widths: [480, 985],
-    width: 985,
-    height: 1210,
+    widths: [480, 800, 1106],
+    width: 1106,
+    height: 1382,
     alt: 'Letreiro circular iluminado da Laila Thomé Clinic com a frase ciência, estética e alma',
   },
   {
     title: 'Planejamento individual',
     text: 'Cada plano é desenhado para uma única mulher. A indicação, as etapas e o ritmo são definidos na avaliação.',
     image: 'img/espaco-recepcao',
-    widths: [480, 800, 1380],
-    width: 1380,
-    height: 1840,
-    alt: 'Recepção da clínica com nichos iluminados, esculturas douradas e balcão de mármore',
+    widths: [480, 800, 1200],
+    width: 1200,
+    height: 1500,
+    alt: 'Nichos iluminados da recepção da clínica, com esculturas douradas',
   },
   {
     title: 'Naturalidade',
     text: 'Realçar traços que já são seus, com respeito à sua história. Sem padrão imposto, sem exagero.',
     image: 'img/espaco-marmore',
-    widths: [800, 1400, 2200],
-    width: 2200,
-    height: 860,
+    widths: [480, 744],
+    width: 744,
+    height: 930,
     alt: 'Textura de mármore claro, natural e único, do balcão da recepção',
   },
 ] as const;

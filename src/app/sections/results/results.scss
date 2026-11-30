@@ -145,19 +145,20 @@
     object-fit: cover;
   }
 
-  // detalhes pequenos (os originais têm baixa resolução: nunca ampliar)
+  // aspect-ratio = proporção real de cada recorte (a imagem aparece inteira). Os originais têm
+  // resolução limitada: larguras máximas pequenas para nunca ampliar além do arquivo.
   &--a {
     grid-column: 1 / span 4;
-    max-width: 280px;
-    aspect-ratio: 3 / 4.2;
-    border-radius: var(--r-arch);
+    max-width: 300px;
+    aspect-ratio: 680 / 1160;
+    border-radius: 50% 50% 4px 4px / 28% 28% 4px 4px;
   }
 
   &--b {
     grid-column: 5 / span 2;
-    max-width: 200px;
+    max-width: 190px;
     align-self: end;
-    aspect-ratio: 2 / 3;
+    aspect-ratio: 300 / 470;
   }
 
   @media (min-width: 992px) {

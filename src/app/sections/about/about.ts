@@ -4,7 +4,6 @@ import { PROFESSIONAL } from '../../core/data/site-content';
 import {
   MirrorRevealDirective,
   MirrorShineDirective,
-  ParallaxDirective,
   RevealDirective,
   SplitTextDirective,
 } from '../../core/animations';
@@ -21,7 +20,7 @@ import { WhatsappButton } from '../../shared/whatsapp-button/whatsapp-button';
     WhatsappButton,
     MirrorRevealDirective,
     MirrorShineDirective,
-    ParallaxDirective,
+
     RevealDirective,
     SplitTextDirective,
   ],
