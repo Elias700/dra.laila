@@ -2,7 +2,7 @@ import { DestroyRef, Directive, ElementRef, afterNextRender, inject } from '@ang
 import { ScrollAnimationService } from './scroll-animation.service';
 
 /**
- * Manifesto "reflexo": as palavras acendem conforme o scroll (opacidade 15% → 100%, scrub).
+ * Manifesto "reflexo": as palavras acendem conforme o scroll (opacidade 25% → 100% do tom escuro, scrub; fundo claro).
  * Elementos com .text-shine dentro do texto ganham o brilho de espelho quando a frase termina de acender.
  * Sem JS ou com reduced-motion, o texto fica 100% visível.
  */
@@ -19,7 +19,7 @@ export class TextHighlightDirective {
         const shines = Array.from(el.querySelectorAll<HTMLElement>('.text-shine'));
         gsap.fromTo(
           split.words,
-          { opacity: 0.15 },
+          { opacity: 0.25 },
           {
             opacity: 1,
             ease: 'none',

@@ -12,7 +12,7 @@ export const SITE = {
   title: 'Harmonização Facial em Salvador | Laila Thomé Clinic',
   description:
     'Harmonização facial e preenchimento labial com Laila Thomé, no novo espaço no Ed. Wall Street, Paralela, Salvador. Naturalidade e cuidado. Agende sua avaliação.',
-  themeColor: '#0f0d10',
+  themeColor: '#fbf6f4',
   ogImage: '/og-image.jpg',
   locale: 'pt_BR',
 } as const;

@@ -10,7 +10,7 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-padding-top: var(--header-h);
-  background: var(--c-noir);
+  background: var(--c-pearl-rose);
 }
 
 // Lenis (desktop): só ativo quando a classe é aplicada pelo ScrollAnimationService
@@ -103,7 +103,9 @@ ol[role='list'] {
 }
 
 .theme-light :focus-visible,
-.theme-nude :focus-visible {
+.theme-nude :focus-visible,
+.theme-pearl-rose :focus-visible,
+.theme-blush :focus-visible {
   outline-color: var(--c-rose-ink);
 }
 
@@ -181,7 +183,9 @@ ol[role='list'] {
 }
 
 .theme-light .t-accent,
-.theme-nude .t-accent {
+.theme-nude .t-accent,
+.theme-pearl-rose .t-accent,
+.theme-blush .t-accent {
   color: var(--c-rose-ink);
 }
 
@@ -189,7 +193,8 @@ ol[role='list'] {
   color: var(--c-ink-muted);
 }
 
-.theme-dark .t-muted {
+.theme-dark .t-muted,
+.theme-noir .t-muted {
   color: var(--c-on-dark-muted);
 }
 
@@ -256,6 +261,14 @@ ol[role='list'] {
     flex: none;
     width: 20px;
     height: 20px;
+  }
+
+  // Primário sobre fundo claro: sólido na cor de destaque, texto branco (6:1)
+  &--accent {
+    --btn-bg: var(--c-rose-ink);
+    --btn-ink: #fff;
+    --btn-fill: var(--c-ink);
+    --btn-fill-ink: #fff;
   }
 
   &--dark {

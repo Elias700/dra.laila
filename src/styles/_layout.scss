@@ -12,9 +12,25 @@
   padding-block: var(--space-xl);
 }
 
+// Escuro = tom profundo da paleta (ameixa). O preto (noir) fica só no CTA final (.theme-noir).
 .theme-dark {
+  background: var(--c-deep);
+  color: var(--c-on-dark);
+}
+
+.theme-noir {
   background: var(--c-noir);
   color: var(--c-on-dark);
+}
+
+.theme-pearl-rose {
+  background: var(--c-pearl-rose);
+  color: var(--c-ink);
+}
+
+.theme-blush {
+  background: var(--c-blush);
+  color: var(--c-ink);
 }
 
 .theme-light {

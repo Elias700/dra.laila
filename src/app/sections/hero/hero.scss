@@ -16,15 +16,17 @@
   }
 }
 
+// Brilho radial suave em blush atrás da foto (pérola rosada → blush)
 .hero__glow {
   position: absolute;
-  inset: auto -20% -30% 30%;
-  height: 90%;
-  background: radial-gradient(closest-side, rgb(226 163 160 / 0.22), rgb(226 163 160 / 0) 70%);
+  inset: auto -30% -10% -10%;
+  height: 80%;
+  background:
+    radial-gradient(closest-side, var(--c-blush-2) 0%, rgb(246 225 222 / 0.55) 55%, rgb(246 225 222 / 0) 100%);
   pointer-events: none;
 
   @media (min-width: 992px) {
-    inset: -10% -10% -20% 40%;
+    inset: -6% -8% -14% 46%;
     height: auto;
   }
 }
@@ -85,7 +87,7 @@
   font-size: clamp(0.9375rem, 0.85rem + 0.3vw, 1.125rem);
   font-weight: 500;
   letter-spacing: 0.02em;
-  color: var(--c-gold-light);
+  color: var(--c-gold-ink);
 
   &::before {
     content: '';
@@ -97,7 +99,7 @@
 
 .hero__lead {
   max-width: 34ch;
-  color: var(--c-on-dark-muted);
+  color: var(--c-ink-muted);
   font-size: var(--fs-body);
 
   @media (min-width: 992px) {
@@ -119,7 +121,7 @@
 }
 
 .hero__link {
-  color: var(--c-on-dark);
+  color: var(--c-ink);
 }
 
 // ---------- Moldura de espelho ----------
@@ -146,7 +148,11 @@
   aspect-ratio: 4 / 5;
   border-radius: var(--r-arch);
   overflow: hidden;
-  background: var(--c-noir-2);
+  background: var(--c-blush-2);
+  box-shadow: 0 30px 70px rgb(158 74 71 / 0.14);
+  // brilho de espelho mais visível sobre a foto clara
+  --shine-core: 0.7;
+  --shine-edge: 0.22;
 
   img {
     width: 100%;
@@ -179,7 +185,8 @@
   width: 112px;
   height: 112px;
   border-radius: 50%;
-  background: var(--c-noir);
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(201 162 83 / 0.55), 0 14px 34px rgb(158 74 71 / 0.16);
 
   @media (min-width: 992px) {
     left: -72px;
@@ -195,7 +202,7 @@
   width: 100%;
   height: 100%;
   overflow: visible;
-  fill: var(--c-gold-light);
+  fill: var(--c-gold-ink);
   font-family: var(--f-sans);
   font-size: 12.5px;
   font-weight: 500;

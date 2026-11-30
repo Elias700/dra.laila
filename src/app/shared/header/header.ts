@@ -15,7 +15,7 @@ import { ScrollAnimationService } from '../../core/animations';
 import { WhatsappButton } from '../whatsapp-button/whatsapp-button';
 
 /**
- * Header fixo. Transparente sobre o hero; ganha fundo com blur ao rolar.
+ * Header fixo. Transparente sobre o hero (claro: logo e links escuros); ganha fundo com blur ao rolar.
  * A cor (clara/escura) acompanha a seção sob o header (data-theme), como o initThemeChange do clone.
  */
 @Component({
@@ -33,7 +33,8 @@ export class Header {
 
   protected readonly nav = NAV;
   protected readonly scrolled = signal(false);
-  protected readonly theme = signal<'dark' | 'light'>('dark');
+  // Começa 'light': o hero é claro (ajustes v2), então o HTML pré-renderizado já sai com header escuro sobre pérola.
+  protected readonly theme = signal<'dark' | 'light'>('light');
   protected readonly menuOpen = signal(false);
 
   private readonly menuBtn = viewChild<ElementRef<HTMLButtonElement>>('menuBtn');

@@ -1,22 +1,29 @@
 // Design tokens — Laila Thomé Clinic
 // Paleta aprovada (provisória): Rosé Noir & Ouro. Ver docs/paletas.html.
-// Contrastes (WCAG): ink/pearl 16.8 · pearl/noir 18.3 · rose/noir 9.2 · gold/noir 8.1 · rose-ink/pearl 5.6.
+// Contrastes (WCAG): ink/pearl-rose 14.9 · ink/blush 13.7 · rose-ink/pearl-rose 5.6 · rose-ink/blush 5.1 · rose-ink/blush-2 4.75
+// branco/accent 6.0 · gold-ink/pearl-rose 6.2 · pearl/deep 13.6 · rose/deep 6.8 · pearl/noir 18.3.
+// Ajustes v2: hero e manifesto claros (pérola rosada + blush); preto só no CTA final; demais escuros no tom profundo.
 
 :root {
   // ---------- Cores ----------
   --c-noir: #0f0d10;
   --c-noir-2: #1a1619;
   --c-noir-3: #262024;
+  --c-deep: #3b2329; // ameixa profunda (seções escuras que não são o CTA final)
+  --c-pearl-rose: #fbf6f4; // hero
+  --c-blush: #f8eae7; // manifesto
+  --c-blush-2: #f6e1de; // brilho do hero, preenchimento labial
   --c-pearl: #fbf8f6;
   --c-pearl-2: #f6f0ec;
   --c-nude: #f4e1dc;
   --c-rose: #e2a3a0;
-  --c-rose-ink: #9e4a47; // destaque usado como texto sobre pérola (5.6:1)
+  --c-rose-ink: #9e4a47; // destaque como texto sobre claro (≥ 4.75:1) e fundo dos botões (branco 6:1)
   --c-gold: #c9a253;
   --c-gold-light: #e8cd8a;
   --c-gold-deep: #8a6224; // só decorativo
-  --c-ink: #1c1719;
-  --c-ink-muted: #5b5357; // 7.4:1 sobre pérola
+  --c-gold-ink: #7a561f; // dourado como texto sobre claro (6.2:1)
+  --c-ink: #2b1e22; // ameixa/grafite quente
+  --c-ink-muted: #5b5357; // 7:1 sobre pérola · 5.9:1 sobre blush-2
   --c-on-dark: #fbf8f6;
   --c-on-dark-muted: #c2b8bb; // 10:1 sobre noir
   --c-line-dark: rgb(251 248 246 / 0.14);

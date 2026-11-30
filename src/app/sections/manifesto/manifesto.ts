@@ -7,7 +7,7 @@ import { RevealDirective, TextHighlightDirective } from '../../core/animations';
   imports: [TextHighlightDirective, RevealDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section class="manifesto theme-dark section" data-theme="dark" aria-labelledby="manifesto-title">
+    <section class="manifesto theme-blush section" data-theme="light" aria-labelledby="manifesto-title">
       <div class="container manifesto__inner">
         <h2 id="manifesto-title" class="manifesto__quote t-giant" appTextHighlight>
           Resgato a conexão entre a mulher e o seu <span class="text-shine">reflexo</span>.

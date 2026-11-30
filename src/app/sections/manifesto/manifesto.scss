@@ -1,10 +1,41 @@
 :host {
   display: block;
+  position: relative;
+  z-index: 1;
 }
 
+// Blush claro (≠ pérola rosada do hero). A borda superior é uma curva orgânica suave que avança sobre o
+// fim do hero, criando ritmo entre as duas seções claras.
 .manifesto {
-  background: linear-gradient(180deg, var(--c-noir) 0%, var(--c-noir-2) 100%);
-  border-top: 1px solid var(--c-line-dark);
+  position: relative;
+  background:
+    radial-gradient(60% 55% at 88% 78%, rgb(226 163 160 / 0.18), transparent 70%),
+    var(--c-blush);
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(100% - 1px);
+    height: clamp(36px, 6vw, 96px);
+    background: var(--c-blush);
+    border-radius: 55% 45% 0 0 / 100% 100% 0 0;
+    pointer-events: none;
+  }
+
+  // linha fina dourada acompanhando a curva
+  &::after {
+    content: '';
+    position: absolute;
+    left: 18%;
+    right: 18%;
+    top: calc(clamp(36px, 6vw, 96px) * -1 + 10px);
+    height: clamp(30px, 5vw, 80px);
+    border-top: 1px solid rgb(201 162 83 / 0.55);
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    pointer-events: none;
+  }
 }
 
 .manifesto__inner {
@@ -18,6 +49,7 @@
   line-height: 0.98;
   letter-spacing: -0.025em;
   text-wrap: balance;
+  color: var(--c-ink);
 }
 
 .manifesto__body {
@@ -25,7 +57,7 @@
   gap: 22px;
   max-width: 560px;
   justify-self: end;
-  color: var(--c-on-dark-muted);
+  color: var(--c-ink-muted);
 
   @media (min-width: 992px) {
     margin-right: 6vw;
@@ -36,5 +68,5 @@
   font-family: var(--f-serif);
   font-style: italic;
   font-size: 1.75rem;
-  color: var(--c-gold-light);
+  color: var(--c-gold-ink);
 }

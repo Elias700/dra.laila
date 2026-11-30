@@ -10,7 +10,7 @@ import { WhatsappButton } from '../../shared/whatsapp-button/whatsapp-button';
   imports: [NgOptimizedImage, WhatsappButton, MirrorRevealDirective, MirrorShineDirective, RevealDirective, SplitTextDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section class="final theme-dark" data-theme="dark" data-hide-fab aria-labelledby="final-title">
+    <section class="final theme-noir" data-theme="dark" data-hide-fab aria-labelledby="final-title">
       <div class="container final__inner">
         <div class="final__photo" appMirrorReveal appMirrorShine="manual">
           <img

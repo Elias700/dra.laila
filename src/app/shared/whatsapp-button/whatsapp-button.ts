@@ -4,7 +4,7 @@ import { WhatsappMessageKey } from '../../core/data/site-content';
 import { MagneticDirective } from '../../core/animations';
 import { IconWhatsapp } from '../icons/icon-whatsapp';
 
-export type WhatsappButtonVariant = 'solid' | 'dark' | 'outline-light' | 'outline-dark';
+export type WhatsappButtonVariant = 'solid' | 'accent' | 'dark' | 'outline-light' | 'outline-dark';
 
 /** Botão de WhatsApp. O link vem sempre do WhatsappService. */
 @Component({
