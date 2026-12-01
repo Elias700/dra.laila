@@ -51,7 +51,7 @@ Arquivos gerados por `npm run images` (`scripts/process-images.mjs`) em `public/
 | Manifesto | — | — | Só tipografia |
 | Harmonização (lista interativa) | `espaco-letreiro`, `espaco-recepcao`, `espaco-marmore` (ajustes v2: recortes 4:5) | `snapinsta` | Recortes no formato exato da moldura, com a composição inteira (sem zoom nem corte) |
 | Preenchimento labial | — (ilustração SVG original em linha fina) | — | **Falta foto de lábios** (ver §5). O contorno de lábios se desenha com a rolagem dentro do espelho oval |
-| Resultados (sem casos autorizados) | `espaco-nicho-escultura` (nichos inteiros), `detalhe-flores` (arranjo com o vaso) | `snapinsta`, foto da mesa | aspect-ratio = proporção real do recorte; larguras máximas pequenas (originais de baixa resolução) |
+| Resultados (sem casos autorizados) | `laila-bracos` (de `dra.laila.png`, recortada, inteira sobre arco blush) | — | uma única imagem; `object-fit: contain` apoiada na base, sem zoom |
 | Resultados (com autorização) | `cases/exemploN-{antes,depois}-*.webp` | `exemplo1–3` | Bloqueados (`consentConfirmed: false`) |
 | Sobre | `laila-retrato-{480,800,1100}.webp` + detalhe `espaco-letreiro-480` | `Retrato Elegante com Blazer Branco.png` | Ajustes v2: o usuário confirmou que o retrato é a Laila. 4:5 com folga transparente no topo, sobre fundo blush |
 | Novo espaço | `espaco-predio-{480,676}.webp` | `public/img/local-da-clinica.jpeg` | Fachada do Wall Street Empresarial, inteira. Original de só 676×747 e com aparência de filtro/pintura: pedir foto real em alta |

@@ -38,30 +38,17 @@
         Cada rosto, <em class="t-accent">uma história</em> própria.
       </h2>
 
-      <div class="editorial__img editorial__img--a" appImageMask>
+      <!-- Retrato recortado (fundo transparente) sobre um arco em blush; a imagem aparece inteira -->
+      <div class="editorial__img" appImageMask="up">
         <img
           data-mask-inner
-          ngSrc="img/espaco-nicho-escultura"
-          ngSrcset="340w, 680w"
-          [loaderParams]="{ fallback: 680 }"
-          width="680"
-          height="1160"
-          sizes="(min-width: 992px) 280px, 54vw"
-          alt="Nichos iluminados da clínica com esculturas douradas, entre elas uma figura feminina ajoelhada"
-          loading="lazy"
-        />
-      </div>
-
-      <div class="editorial__img editorial__img--b" appImageMask="up" [maskDelay]="0.15">
-        <img
-          data-mask-inner
-          ngSrc="img/detalhe-flores"
-          ngSrcset="300w"
-          [loaderParams]="{ fallback: 300 }"
-          width="300"
-          height="470"
-          sizes="(min-width: 992px) 200px, 34vw"
-          alt="Arranjo de flores em tons de rosa no consultório"
+          ngSrc="img/laila-bracos"
+          ngSrcset="400w, 640w, 960w"
+          [loaderParams]="{ fallback: 640 }"
+          width="1086"
+          height="1448"
+          sizes="(min-width: 992px) 440px, 86vw"
+          alt="Laila Thomé de braços cruzados, com blusa preta de gola alta e joias douradas"
           loading="lazy"
         />
       </div>

@@ -14,6 +14,7 @@ const SRC = {
   blazer: path.join(PUB, 'Retrato Elegante com Blazer Branco.png'),
   predio: path.join(PUB, 'img', 'local-da-clinica.jpeg'),
   pilares: path.join(PUB, 'harmonizacao-pilares.png'),
+  bracos: path.join(PUB, 'dra.laila.png'),
 };
 const NOIR = { r: 15, g: 13, b: 16, alpha: 1 };
 
@@ -28,9 +29,7 @@ const CROPS = [
   ['facial-avaliacao', SRC.pilares, { left: 2, top: 0, width: 546, height: 530 }, [546]],
   ['facial-planejamento', SRC.pilares, { left: 565, top: 0, width: 546, height: 530 }, [546]],
   ['facial-naturalidade', SRC.pilares, { left: 1125, top: 0, width: 546, height: 530 }, [546]],
-  ['espaco-nicho-escultura', SRC.recepcao, { left: 1330, top: 560, width: 680, height: 1160 }, [340, 680]],
   ['espaco-lustre', SRC.recepcao, { left: 1560, top: 0, width: 930, height: 340 }, [930]],
-  ['detalhe-flores', SRC.mesa, { left: 745, top: 530, width: 300, height: 470 }, [300]], // arranjo inteiro, com o vaso
 ];
 
 const webp = (img, q = 78) => img.webp({ quality: q, effort: 5, smartSubsample: true });
@@ -209,11 +208,20 @@ async function building() {
   }
 }
 
+/** "Cada rosto, uma história própria": retrato de braços cruzados (PNG recortado, fundo transparente), inteiro. */
+async function editorial() {
+  console.log('Retrato editorial (Resultados)');
+  for (const w of [400, 640, 960]) {
+    await save(sharp(SRC.bracos).resize({ width: w }).webp({ quality: 82, alphaQuality: 90, effort: 5 }), `laila-bracos-${w}.webp`);
+  }
+}
+
 if (!existsSync(OUT)) await mkdir(OUT, { recursive: true });
 await mkdir(path.join(OUT, 'cases'), { recursive: true });
 await crops();
 await portrait();
 await building();
+await editorial();
 const { trimmed } = await logo();
 await cases();
 await ogImage(trimmed);
