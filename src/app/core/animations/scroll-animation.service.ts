@@ -173,6 +173,13 @@ export class ScrollAnimationService {
     }, 150);
   }
 
+  /** Rolagem até uma posição absoluta (px), pelo Lenis quando ativo. */
+  scrollToY(top: number): void {
+    if (!this.isBrowser) return;
+    if (this.lenis && !this.reducedMotion) this.lenis.scrollTo(top, { duration: 0.9 });
+    else scrollTo({ top, behavior: this.reducedMotion ? 'auto' : 'smooth' });
+  }
+
   /** Rolagem até uma âncora compensando o header fixo; depois move o foco para a seção. */
   scrollToAnchor(id: string): void {
     if (!this.isBrowser) return;

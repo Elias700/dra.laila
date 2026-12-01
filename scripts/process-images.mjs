@@ -13,6 +13,7 @@ const SRC = {
   recepcao: path.join(PUB, 'snapinsta-1795971405915.jpg'),
   blazer: path.join(PUB, 'Retrato Elegante com Blazer Branco.png'),
   predio: path.join(PUB, 'img', 'local-da-clinica.jpeg'),
+  pilares: path.join(PUB, 'harmonizacao-pilares.png'),
 };
 const NOIR = { r: 15, g: 13, b: 16, alpha: 1 };
 
@@ -22,9 +23,12 @@ const CROPS = [
   // Ajustes v2: recortes no formato exato das molduras (4:5), com a composição inteira (letreiro completo,
   // nichos inteiros) — a moldura nunca precisa cortar nem ampliar a imagem.
   ['espaco-letreiro', SRC.recepcao, { left: 2990, top: 150, width: 1106, height: 1382 }, [480, 800, 1106]],
+  // Harmonização (imagens enviadas pelo usuário): os 3 painéis de public/harmonizacao-pilares.png (1672x941),
+  // só a parte da foto — acima do ícone e do texto gravados, que no site já existem em HTML. Mesma largura (546).
+  ['facial-avaliacao', SRC.pilares, { left: 2, top: 0, width: 546, height: 530 }, [546]],
+  ['facial-planejamento', SRC.pilares, { left: 565, top: 0, width: 546, height: 530 }, [546]],
+  ['facial-naturalidade', SRC.pilares, { left: 1125, top: 0, width: 546, height: 530 }, [546]],
   ['espaco-nicho-escultura', SRC.recepcao, { left: 1330, top: 560, width: 680, height: 1160 }, [340, 680]],
-  ['espaco-marmore', SRC.recepcao, { left: 560, top: 2330, width: 744, height: 930 }, [480, 744]],
-  ['espaco-recepcao', SRC.recepcao, { left: 1180, top: 300, width: 1200, height: 1500 }, [480, 800, 1200]],
   ['espaco-lustre', SRC.recepcao, { left: 1560, top: 0, width: 930, height: 340 }, [930]],
   ['detalhe-flores', SRC.mesa, { left: 745, top: 530, width: 300, height: 470 }, [300]], // arranjo inteiro, com o vaso
 ];

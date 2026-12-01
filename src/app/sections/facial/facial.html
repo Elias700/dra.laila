@@ -11,6 +11,7 @@
       </div>
     </header>
 
+    <!-- desktop: a seção fixa e o scroll avança um pilar por vez (ver facial.ts) -->
     <div class="facial__body">
       <ol class="facial__list" role="list">
         @for (p of pillars; track p.title; let i = $index) {
@@ -19,9 +20,8 @@
               type="button"
               class="facial__trigger"
               [attr.aria-pressed]="active() === i"
-              (mouseenter)="select(i)"
               (focus)="select(i)"
-              (click)="select(i)"
+              (click)="goTo(i)"
             >
               <span class="facial__num" aria-hidden="true">{{ '0' + (i + 1) }}</span>
               <span class="facial__name">{{ p.title }}</span>
@@ -35,7 +35,7 @@
                 [loaderParams]="{ fallback: p.width }"
                 [width]="p.width"
                 [height]="p.height"
-                sizes="86vw"
+                sizes="(min-width: 600px) 546px, 92vw"
                 [alt]="p.alt"
                 loading="lazy"
               />
@@ -44,7 +44,7 @@
         }
       </ol>
 
-      <!-- desktop: imagem que troca com máscara -->
+      <!-- desktop: imagem que troca com máscara, acompanhando o pilar ativo -->
       <div class="facial__stage" aria-hidden="true">
         <div class="facial__frame" appMirrorShine="enter">
           @for (p of pillars; track p.title; let i = $index) {
@@ -56,12 +56,18 @@
               [loaderParams]="{ fallback: p.width }"
               [width]="p.width"
               [height]="p.height"
-              sizes="34vw"
+              sizes="(min-width: 992px) 546px, 1px"
               alt=""
               loading="lazy"
             />
           }
         </div>
+        <!-- progresso: um traço por pilar -->
+        <ol class="facial__steps" role="list">
+          @for (p of pillars; track p.title; let i = $index) {
+            <li [class.is-active]="active() === i" [class.is-done]="active() > i"></li>
+          }
+        </ol>
       </div>
     </div>
 

@@ -23,8 +23,8 @@
   gap: var(--space-l);
 
   @media (min-width: 992px) {
-    grid-template-columns: 1.25fr 1fr;
-    align-items: start;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: center;
   }
 }
 
@@ -74,12 +74,12 @@
   color: var(--c-ink-muted);
 }
 
-// Mesmo formato das fotos (4:5): a imagem aparece inteira, sem corte nem ampliação.
+// Mesmo formato das fotos (546x530): a imagem aparece inteira, sem corte nem ampliação.
 .facial__thumb {
   overflow: hidden;
-  border-radius: var(--r-soft);
-  aspect-ratio: 4 / 5;
-  width: min(100%, 340px);
+  border-radius: 18px;
+  aspect-ratio: 546 / 530;
+  width: min(100%, 546px);
 
   img {
     width: 100%;
@@ -88,7 +88,7 @@
   }
 }
 
-// Desktop: lista com hover + imagem que troca
+// Desktop: lista que avança com o scroll + imagem que troca
 @media (min-width: 992px) {
   .facial__thumb {
     display: none;
@@ -100,7 +100,16 @@
 
   // inativo: ink a 58% (≈ 3.6:1, suficiente para texto grande)
   .facial__item:not(.is-active) .facial__name {
-    color: rgb(28 23 25 / 0.58);
+    color: rgb(43 30 34 / 0.58);
+  }
+
+  // com o pin, a lista fica mais compacta para lista + imagem caberem juntas na tela
+  .facial__body .facial__item {
+    padding: 20px 0;
+  }
+
+  .facial__name {
+    font-size: clamp(2.1rem, 0.8rem + 2.6vw, 3.6rem);
   }
 
   .facial__item.is-active .facial__name {
@@ -123,17 +132,21 @@
   display: none;
 
   @media (min-width: 992px) {
-    display: block;
-    position: sticky;
-    top: calc(var(--header-h) + 32px);
+    display: grid;
+    gap: 18px;
+    align-self: center;
+    justify-self: center;
+    // o arquivo tem 546px de largura: limita a moldura para não ampliar a foto
+    width: min(100%, 560px);
   }
 }
 
+// 546x530 = proporção das fotos: sem corte nem zoom
 .facial__frame {
   position: relative;
-  aspect-ratio: 4 / 5;
-  // arco suave: o semicírculo completo cortava o topo do letreiro
-  border-radius: 50% 50% 4px 4px / 24% 24% 4px 4px;
+  aspect-ratio: 546 / 530;
+  border-radius: 28px;
+  box-shadow: 0 30px 70px rgb(158 74 71 / 0.12);
   overflow: hidden;
   background: var(--c-nude);
 }
@@ -152,6 +165,35 @@
   &.is-active {
     z-index: 1;
     clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+  }
+}
+
+// progresso: um traço por pilar
+.facial__steps {
+  display: flex;
+  gap: 8px;
+
+  li {
+    flex: 1;
+    height: 2px;
+    border-radius: 2px;
+    background: rgb(43 30 34 / 0.12);
+    overflow: hidden;
+
+    &::after {
+      content: '';
+      display: block;
+      height: 100%;
+      background: var(--c-rose-ink);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.6s var(--ease-expo);
+    }
+
+    &.is-active::after,
+    &.is-done::after {
+      transform: scaleX(1);
+    }
   }
 }
 
